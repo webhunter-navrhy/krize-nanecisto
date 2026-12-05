@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ titulek or site.nazev }}</title>
+<meta name="description" content="{{ popis or site.popis }}">
+{% if site.navrh or noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
+<meta name="theme-color" content="{{ site.theme_color }}">
+<link rel="canonical" href="{{ site.url }}{{ cesta or '' }}">
+<link rel="icon" href="{{ base }}img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:title" content="{{ titulek or site.nazev }}">
+<meta property="og:description" content="{{ popis or site.popis }}">
+<meta property="og:url" content="{{ site.url }}{{ cesta or '' }}">
+{% if og_url %}<meta property="og:image" content="{{ og_url }}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">{% endif %}
+<link rel="preload" href="{{ base }}fonts/montserrat-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ base }}fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ asset('css/style.css') }}">
+{% block head %}{% endblock %}
+{% if jsonld %}<script type="application/ld+json">{{ jsonld|safe }}</script>{% endif %}
+</head>
+<body class="{% block telo %}{% endblock %}">
+<a class="skip" href="#obsah">Přeskočit na obsah</a>
+<header class="hlavicka">
+  <div class="hlavicka-in">
+    <a href="{{ url('') }}" class="logo" aria-label="{{ site.nazev }} – úvod">
+      <img src="{{ base }}img/znak.svg" alt="" width="44" height="41" class="logo-znak">
+      <img src="{{ base }}{{ site.logo }}" alt="{{ site.nazev }}" width="86" height="39" class="logo-text">
+    </a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu"><span class="burger-car" aria-hidden="true"></span><span class="sr">Menu</span></button>
+    <nav class="menu" id="menu" aria-label="Hlavní">
+      <ul>
+      {% for n in site.nav %}<li><a href="{{ url(n.href) }}"{% if cesta == n.href ~ '/' %} aria-current="page"{% endif %}>{{ n.text }}</a></li>{% endfor %}
+      </ul>
+      <a class="tlacitko tlacitko-male" href="{{ url('zona') }}#prihlaska">Přihlásit exkurzi</a>
+    </nav>
+  </div>
+</header>
+<main id="obsah">
+{% block obsah %}{% endblock %}
+</main>
+<footer class="paticka">
+  <div class="obal">
+    <div class="paticka-hlava">
+      <img src="{{ base }}img/znak.svg" alt="" width="88" height="83" loading="lazy">
+      <p class="paticka-claim">{% for c in site.claim %}<span>{{ c }}</span>{% endfor %}</p>
+    </div>
+    <div class="paticka-sloupce">
+      <div>
+        <h2 class="stitek">Krize nanečisto</h2>
+        <ul>{% for n in site.nav %}<li><a href="{{ url(n.href) }}">{{ n.text }}</a></li>{% endfor %}</ul>
+      </div>
+      <div>
+        <h2 class="stitek">Napište nám</h2>
+        <p><a href="mailto:{{ site.kontakt.email }}">{{ site.kontakt.email }}</a></p>
+        <p class="tlumene">{{ site.akce.nazev }} · {{ site.akce.termin }} · {{ site.akce.misto }}</p>
+      </div>
+      <div>
+        <h2 class="stitek">Spolupracujeme</h2>
+        <p><a href="https://vranaresponse.cz" rel="noopener">Vrána Response</a><br>Corty<br>{{ 'a další profesionálové a experti na bezpečnost'|t }}</p>
+      </div>
+    </div>
+    <div class="paticka-spodek">
+      <p>{{ site.pravni_nazev }}{% if site.ico %} · IČO {{ site.ico }}{% endif %}</p>
+      <p class="tlumene">Ilustrační fotografie: StockSnap (CC0)</p>
+    </div>
+  </div>
+</footer>
+<script src="{{ asset('js/main.js') }}" defer></script>
+</body>
+</html>

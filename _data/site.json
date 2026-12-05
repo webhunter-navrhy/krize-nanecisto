@@ -1,0 +1,34 @@
+{
+  "slug": "krize-nanecisto",
+  "nazev": "Krize nanečisto",
+  "pravni_nazev": "Krize nanečisto z.s.",
+  "url": "https://webhunter-navrhy.github.io/krize-nanecisto/",
+  "base": "/krize-nanecisto/",
+  "lang": "cs",
+  "popis": "Krizová připravenost bez strašení: zážitková zóna na ASD FESTu, exkurze pro školy a školení pro firmy a úřady. Blackout, první pomoc, MHD, deeskalace.",
+  "claim": ["Připravenost", "Znalosti", "Odolnost"],
+  "navrh": true,
+  "domena": "krizenanecisto.cz",
+  "og_image": "svitilna-hvezdy.jpg",
+  "logo": "img/logo-bile.svg",
+  "theme_color": "#0B0B0B",
+  "typ": "Organization",
+  "ico": "",
+  "kontakt": {
+    "email": "valerie.cizkova@krizenanecisto.cz",
+    "telefon": "",
+    "adresa": {"ulice": "", "psc": "", "mesto": "", "zeme": "CZ"}
+  },
+  "oteviraci_doba": [],
+  "sameas": [],
+  "cenove_rozpeti": "",
+  "formular": {"endpoint": "", "demo": true, "predmet": "Zpráva z webu Krize nanečisto"},
+  "akce": {"nazev": "ASD FEST", "termin": "3.–5. 11. 2027", "misto": "PVA EXPO PRAHA"},
+  "nav": [
+    {"text": "Zóna na ASD FESTu", "kratce": "Zóna", "href": "zona"},
+    {"text": "Kurzy", "kratce": "Kurzy", "href": "kurzy"},
+    {"text": "Zavazadla", "kratce": "Zavazadla", "href": "zavazadla"},
+    {"text": "Edukace", "kratce": "Edukace", "href": "edukace"},
+    {"text": "Kontakt", "kratce": "Kontakt", "href": "kontakt"}
+  ]
+}

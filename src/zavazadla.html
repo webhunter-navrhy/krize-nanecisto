@@ -1,0 +1,83 @@
+{% extends "_base.html" %}
+{% from "_makra.html" import hledacek %}
+{% from "_ikony.html" import ikona %}
+{% set titulek = "Evakuační a emergency zavazadla, seznam na 72 hodin | Krize nanečisto" %}
+{% set popis = "Evakuační batoh, emergency kit a EDC sestavené podle toho, co se učí v zóně Krize nanečisto. Interaktivní seznam věcí na prvních 72 hodin." %}
+{% set cesta = "zavazadla/" %}
+{% block obsah %}
+<section class="stranka-hlava">
+  <div class="obal">
+    <p class="stitek">Evakuační a emergency zavazadla</p>
+    <h1 class="display display-mensi">Sbaleno dřív, než je potřeba</h1>
+    <p class="perex perex-siroky">{{ data.produkty.perex|t }}</p>
+  </div>
+</section>
+
+<section class="produkty" aria-label="Zavazadla">
+  <div class="obal">
+    <ul class="produkty-seznam">
+      {% for p in data.produkty.polozky %}
+      <li class="produkt" id="{{ p.id }}">
+        {{ hledacek(p.foto, p.nazev ~ ' – ilustrační fotografie', sizes='(min-width: 1000px) 30vw, (min-width: 700px) 46vw, 92vw', eager=loop.first) }}
+        <p class="stitek">{{ p.typ }}</p>
+        <h2 class="produkt-nazev">{{ p.nazev }}</h2>
+        <p>{{ p.text|t }}</p>
+        <div class="produkt-spodek">
+          <span class="produkt-cena">cena doplníme</span>
+          <button type="button" class="tlacitko tlacitko-obrys" data-do-kosiku="{{ p.id }}" data-nazev="{{ p.nazev }}">Předobjednat</button>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="papir seznam-sekce" aria-labelledby="seznam-h">
+  <div class="obal seznam-mriz">
+    <div class="seznam-hlava">
+      <h2 id="seznam-h" class="nadpis">Seznam na 72 hodin</h2>
+      <p>{{ 'Projděte si, co už doma máte. Odškrtnuté si web pamatuje jen ve vašem prohlížeči.'|t }}</p>
+      <div class="ukazatel" aria-hidden="true"><span data-seznam-pruh></span></div>
+      <p class="stitek"><span data-seznam-hotovo>0</span> z <span data-seznam-celkem>0</span> věcí připraveno</p>
+      <button type="button" class="odkaz-tlacitko" data-seznam-reset>Začít znovu</button>
+    </div>
+    <div class="seznam" data-seznam>
+      {% for g in data.produkty.seznam %}
+      <fieldset class="seznam-skupina">
+        <legend>{{ g.skupina }}</legend>
+        {% set gi = loop.index %}
+        {% for v in g.veci %}
+        <label class="zaskrt"><input type="checkbox" data-klic="s{{ gi }}-{{ loop.index }}"><span class="zaskrt-ram" aria-hidden="true"></span><span>{{ v|t }}</span></label>
+        {% endfor %}
+      </fieldset>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="prihlaska" id="predobjednavka" aria-labelledby="obj-h">
+  <div class="obal formular-mriz">
+    <div>
+      <h2 id="obj-h" class="nadpis">Předobjednávka</h2>
+      <p class="perex">{{ 'Zavazadla teprve skládáme. Zanechte nám kontakt a ozveme se, jakmile budou ceny a termín.'|t }}</p>
+      <div class="kosik" data-kosik>
+        <p class="stitek">Vybráno</p>
+        <ul class="kosik-seznam" data-kosik-seznam></ul>
+        <p class="kosik-prazdny tlumene" data-kosik-prazdny>{{ 'Zatím nic. Vyberte zavazadlo tlačítkem Předobjednat.'|t }}</p>
+      </div>
+    </div>
+    <form class="formular" method="post" data-endpoint="{{ site.formular.endpoint }}" data-demo="{{ 1 if site.formular.demo or not site.formular.endpoint else 0 }}">
+      <input type="hidden" name="zavazadla" data-kosik-pole>
+      <div class="pole-mriz">
+        <label class="pole">Jméno <input name="jmeno" required autocomplete="name"></label>
+        <label class="pole">E-mail <input name="email" type="email" required autocomplete="email"></label>
+        <label class="pole pole-cele">Poznámka <textarea name="zprava" rows="3" placeholder="Pro kolik lidí, do auta nebo domů…"></textarea></label>
+      </div>
+      <div class="past" aria-hidden="true"><label>Nevyplňovat <input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+      <input type="hidden" name="_subject" value="Předobjednávka zavazadel – Krize nanečisto">
+      <button type="submit" class="tlacitko">Odeslat předobjednávku</button>
+      <p class="formular-stav" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+{% endblock %}

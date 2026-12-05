@@ -1,0 +1,29 @@
+{% extends "_base.html" %}
+{% from "_ikony.html" import ikona %}
+{% set titulek = "Kontakt | Krize nanečisto" %}
+{% set popis = "Napište nám kvůli exkurzi na ASD FEST, školení pro školu, firmu nebo úřad, nebo kvůli evakuačním zavazadlům." %}
+{% set cesta = "kontakt/" %}
+{% block obsah %}
+<section class="stranka-hlava kontakt-hlava">
+  <div class="obal">
+    <p class="stitek">Kontakt</p>
+    <h1 class="display display-mensi">Napište nám</h1>
+    <a class="velky-mail" href="mailto:{{ site.kontakt.email }}">{{ site.kontakt.email }}</a>
+  </div>
+</section>
+
+<section class="prihlaska" aria-labelledby="kform-h">
+  <div class="obal formular-mriz">
+    <div>
+      <h2 id="kform-h" class="nadpis">Zpráva</h2>
+      <p class="perex">{{ 'Ozveme se e-mailem. Pokud jde o exkurzi školy, napište rovnou počet žáků a preferovaný den festivalu.'|t }}</p>
+      <dl class="kontakt-udaje">
+        <div><dt>Spolek</dt><dd>{{ site.pravni_nazev }}</dd></div>
+        <div><dt>Akce</dt><dd>{{ site.akce.nazev }}, {{ site.akce.termin }}<br>{{ site.akce.misto }}</dd></div>
+        <div><dt>Rychlé cesty</dt><dd><a href="{{ url('zona') }}#prihlaska">Přihláška na exkurzi</a><br><a href="{{ url('kurzy') }}#poptavka">Poptávka školení</a></dd></div>
+      </dl>
+    </div>
+    {% include "_formular.html" %}
+  </div>
+</section>
+{% endblock %}

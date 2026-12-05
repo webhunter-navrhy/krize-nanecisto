@@ -1,0 +1,89 @@
+{% extends "_base.html" %}
+{% from "_makra.html" import hledacek %}
+{% from "_ikony.html" import ikona %}
+{% set titulek = "Zóna Krize nanečisto na ASD FESTu – exkurze pro školy | Krize nanečisto" %}
+{% set popis = "Edukační a zážitková zóna na ASD FESTu 3.–5. 11. 2027 v PVA EXPO PRAHA. Osm stanovišť, exkurze pro ZŠ, SŠ i VŠ, sloty pro jednotlivce." %}
+{% set cesta = "zona/" %}
+{% block obsah %}
+<section class="stranka-hlava">
+  <div class="obal hlava-mriz">
+    <div>
+      <p class="stitek">{{ site.akce.nazev }} · {{ site.akce.termin }} · {{ site.akce.misto }}</p>
+      <h1 class="display display-mensi">Zóna Krize nanečisto</h1>
+      <p class="perex">{{ data.zona.perex|t }}</p>
+      <div class="akce"><a class="tlacitko" href="#prihlaska">Přihlásit školu na exkurzi</a></div>
+    </div>
+    {{ hledacek('tramvaj.jpg', 'Tramvaj v nočním městě', sizes='(min-width: 900px) 40vw, 92vw', eager=True) }}
+  </div>
+</section>
+
+<section class="trasa-sekce" aria-labelledby="trasa-h">
+  <div class="obal trasa-mriz">
+    <div class="trasa-hlava">
+      <h2 id="trasa-h" class="nadpis">Cesta zónou</h2>
+      <p class="perex">{{ 'Zónou se prochází po stanovištích. Na každém jeden úkol, jeden lektor a čas si všechno vyzkoušet.'|t }}</p>
+      <p class="poznamka">{{ 'Popisky stanovišť jsou návrh textu ke kontrole.'|t }}</p>
+    </div>
+    <ol class="trasa">
+      {% for s in data.zona.stanoviste %}
+      <li class="trasa-bod">
+        <span class="trasa-ikona">{{ ikona(s.ikona) }}</span>
+        <div>
+          <p class="trasa-cislo">Stanoviště {{ loop.index }}</p>
+          <h3>{{ s.nazev|t }}</h3>
+          <p>{{ s.text|t }}</p>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="papir vstup" aria-labelledby="vstup-h">
+  <div class="obal">
+    <h2 id="vstup-h" class="nadpis">Jak se dostat dovnitř</h2>
+    <p class="perex">{{ data.zona.vek|t }}</p>
+    <div class="vstup-mriz">
+      {% for v in data.zona.vstup %}
+      <div class="vstup-blok">
+        <h3>{{ v.kdo }}</h3>
+        <p>{{ v.jak|t }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="poznamka">Kapacitu a časy slotů doplníme.</p>
+  </div>
+</section>
+
+<section class="prihlaska" id="prihlaska" aria-labelledby="prihl-h">
+  <div class="obal formular-mriz">
+    <div>
+      <h2 id="prihl-h" class="nadpis">Přihláška na exkurzi</h2>
+      <p class="perex">{{ 'Pro ZŠ, SŠ i VŠ. Profesionálové provedou skupinu celou zónou, aby si žáci odnesli co nejvíc zážitků, dovedností a informací.'|t }}</p>
+      <p class="tlumene">{{ 'Ozveme se s konkrétním časem průchodu. Dotazy na'|t }} <a href="mailto:{{ site.kontakt.email }}">{{ site.kontakt.email }}</a>.</p>
+    </div>
+    {% set predmet = "Přihláška na exkurzi – ASD FEST" %}
+    <form class="formular" method="post" data-endpoint="{{ site.formular.endpoint }}" data-demo="{{ 1 if site.formular.demo or not site.formular.endpoint else 0 }}">
+      <div class="pole-mriz">
+        <label class="pole pole-cele">Škola <input name="skola" required autocomplete="organization"></label>
+        <label class="pole">Třída / ročník <input name="trida" required></label>
+        <label class="pole">Počet žáků <input name="pocet" type="number" min="1" max="60" inputmode="numeric" required></label>
+        <fieldset class="pole pole-cele volby">
+          <legend>Preferovaný den</legend>
+          <label><input type="radio" name="den" value="3. 11." required> St 3. 11.</label>
+          <label><input type="radio" name="den" value="4. 11."> Čt 4. 11.</label>
+          <label><input type="radio" name="den" value="5. 11."> Pá 5. 11.</label>
+        </fieldset>
+        <label class="pole">Kontaktní osoba <input name="jmeno" required autocomplete="name"></label>
+        <label class="pole">E-mail <input name="email" type="email" required autocomplete="email"></label>
+        <label class="pole">Telefon <input name="telefon" type="tel" autocomplete="tel"></label>
+        <label class="pole pole-cele">Poznámka <textarea name="zprava" rows="3" placeholder="Věk žáků, zvláštní potřeby, čas příjezdu…"></textarea></label>
+      </div>
+      <div class="past" aria-hidden="true"><label>Nevyplňovat <input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+      <input type="hidden" name="_subject" value="{{ predmet }}">
+      <button type="submit" class="tlacitko">Odeslat přihlášku</button>
+      <p class="formular-stav" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+{% endblock %}

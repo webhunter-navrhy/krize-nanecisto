@@ -1,0 +1,77 @@
+{
+ "perex": "Školení na míru přímo u vás. Ve spolupráci s Vrána Response, Corty a dalšími profesionály, s lektory, kteří mají praxi u státních bezpečnostních složek.",
+ "forma": [
+  {
+   "nazev": "Teorie",
+   "text": "Co se v dané situaci děje a proč. Krátce a srozumitelně."
+  },
+  {
+   "nazev": "Praxe",
+   "text": "Nácvik vlastníma rukama, v prostoru, kde se to může stát."
+  },
+  {
+   "nazev": "Kazuistika",
+   "text": "Skutečné případy, rozebrané krok po kroku."
+  },
+  {
+   "nazev": "Klid i stres",
+   "text": "Nejdřív v klidu, potom pod tlakem, protože tak to v krizi chodí."
+  }
+ ],
+ "skupiny": [
+  {
+   "id": "skoly",
+   "nazev": "Školy",
+   "kratce": "ZŠ, SŠ, VŠ a pedagogové",
+   "text": "Pro pedagogy i žáky. Témata, která školy dnes řeší, ale málokdo je s nimi učí.",
+   "temata": [
+    "varovné signály a radikalizace",
+    "barikádování",
+    "aktivní útočník",
+    "Uteč – Schovej se – Bojuj",
+    "rozdělení rolí a krizová komunikace",
+    "šikana",
+    "bezpečnost dětí v MHD"
+   ]
+  },
+  {
+   "id": "firmy",
+   "nazev": "Firmy",
+   "kratce": "pobočky, recepce, centrály",
+   "text": "Pravidelná i jednorázová školení. Plán sestavíme podle témat, lidí, kazuistiky, času a počtu poboček.",
+   "temata": [
+    "situační pozornost, prevence a deeskalace",
+    "přivolání pomoci a rozdělení rolí",
+    "první pomoc a masivní krvácení",
+    "blackout a prvních 72 hodin",
+    "základy sebeobrany"
+   ]
+  },
+  {
+   "id": "urady",
+   "nazev": "Úřady",
+   "kratce": "přepážky, kanceláře, vedení",
+   "text": "Školení přímo u vás, v prostorách, kde lidé pracují každý den.",
+   "temata": [
+    "deeskalace",
+    "krizová komunikace",
+    "přivolání pomoci",
+    "rozdělení rolí",
+    "základy sebeobrany"
+   ]
+  },
+  {
+   "id": "skupiny",
+   "nazev": "Skupiny 15–25",
+   "kratce": "přátelé, oddíly, spolky, kolegové",
+   "text": "Máte partu 15 až 25 lidí? Domluvíme individuální školení na míru, s tématy, která vás zajímají.",
+   "temata": [
+    "blackout a prvních 72 hodin",
+    "první pomoc",
+    "bezpečnost v MHD",
+    "přežití a bushcraft",
+    "sebeobrana"
+   ]
+  }
+ ]
+}

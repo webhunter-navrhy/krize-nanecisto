@@ -1,0 +1,15 @@
+{
+  "perex": "Články, rozhovory, videa a materiály ke stažení. Připravujeme je s experty z praxe, aby se daly použít hned.",
+  "temata": ["Blackout", "MHD", "První pomoc", "Sebeobrana", "Přežití", "Informace"],
+  "polozky": [
+    {"tema": "Blackout", "typ": "Článek", "nazev": "Prvních 72 hodin bez proudu: co dělat hodinu po hodině"},
+    {"tema": "Blackout", "typ": "Ke stažení", "nazev": "Seznam do evakuačního zavazadla k vytištění"},
+    {"tema": "První pomoc", "typ": "Video", "nazev": "Jak přiložit škrtidlo"},
+    {"tema": "Informace", "typ": "Článek", "nazev": "Volání na 112: v jakém pořadí říct, co se stalo"},
+    {"tema": "Informace", "typ": "Rozhovor", "nazev": "Jak poznat, že zpráva není pravdivá"},
+    {"tema": "MHD", "typ": "Video", "nazev": "Kam si sednout v tramvaji a proč"},
+    {"tema": "Sebeobrana", "typ": "Článek", "nazev": "Deeskalace: jak uklidnit situaci slovy"},
+    {"tema": "Přežití", "typ": "Video", "nazev": "Voda z bojleru: jak ji bezpečně vypustit"},
+    {"tema": "Přežití", "typ": "Článek", "nazev": "Oheň za každého počasí"}
+  ]
+}

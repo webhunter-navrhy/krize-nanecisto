@@ -1,0 +1,50 @@
+{% extends "_base.html" %}
+{% from "_makra.html" import hledacek %}
+{% from "_ikony.html" import ikona %}
+{% set titulek = "Edukace – články, videa a materiály ke krizové připravenosti | Krize nanečisto" %}
+{% set popis = "Blackout, MHD, první pomoc, sebeobrana, přežití a práce s informacemi. Články, rozhovory, videa a materiály ke stažení od expertů z praxe." %}
+{% set cesta = "edukace/" %}
+{% block obsah %}
+<section class="stranka-hlava">
+  <div class="obal hlava-mriz">
+    <div>
+      <p class="stitek">Edukace</p>
+      <h1 class="display display-mensi">Vědět dřív, než je to potřeba</h1>
+      <p class="perex">{{ data.edukace.perex|t }}</p>
+    </div>
+    {{ hledacek('svicka.jpg', 'Svíčka ve tmě', sizes='(min-width: 900px) 36vw, 92vw', eager=True) }}
+  </div>
+</section>
+
+<section class="knihovna" aria-labelledby="knih-h">
+  <div class="obal">
+    <h2 id="knih-h" class="sr">Témata a materiály</h2>
+    <div class="filtr" role="group" aria-label="Filtrovat podle tématu" data-filtr>
+      <button type="button" aria-pressed="true" data-tema="">Vše</button>
+      {% for t in data.edukace.temata %}<button type="button" aria-pressed="false" data-tema="{{ t }}">{{ t }}</button>{% endfor %}
+    </div>
+    <ul class="edu-radky edu-plne" data-polozky>
+      {% for e in data.edukace.polozky %}
+      <li data-tema="{{ e.tema }}"><span class="edu-typ">{{ e.typ }} · {{ e.tema }}</span><span class="edu-nazev">{{ e.nazev|t }}</span><span class="edu-stav">připravujeme</span></li>
+      {% endfor %}
+    </ul>
+    <p class="poznamka" data-filtr-prazdne hidden>K tomuto tématu zatím nic nemáme. Připravujeme.</p>
+  </div>
+</section>
+
+<section class="papir odber" aria-labelledby="odber-h">
+  <div class="obal odber-mriz">
+    <div>
+      <h2 id="odber-h" class="nadpis">Dáme vědět, až vyjde</h2>
+      <p>{{ 'Nechte nám e-mail a pošleme vám nové články a materiály. Nic jiného.'|t }}</p>
+    </div>
+    <form class="formular formular-radek" method="post" data-endpoint="{{ site.formular.endpoint }}" data-demo="{{ 1 if site.formular.demo or not site.formular.endpoint else 0 }}">
+      <label class="pole">E-mail <input name="email" type="email" required autocomplete="email"></label>
+      <div class="past" aria-hidden="true"><label>Nevyplňovat <input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+      <input type="hidden" name="_subject" value="Odběr novinek – Krize nanečisto">
+      <button type="submit" class="tlacitko">Odebírat</button>
+      <p class="formular-stav" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+{% endblock %}

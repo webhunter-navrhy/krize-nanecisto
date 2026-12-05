@@ -1,0 +1,18 @@
+{
+  "perex": "Edukační a zážitková zóna v programu ASD FESTu. Osm stanovišť, na každém se něco vyzkoušíte vlastníma rukama – od přiložení škrtidla po hovor s dispečinkem.",
+  "stanoviste": [
+    {"ikona": "oko", "nazev": "Situační pozornost, prevence a deeskalace", "text": "Jak si všimnout, že se situace mění, dřív než se vyhrotí. A jak ji uklidnit slovy."},
+    {"ikona": "tramvaj", "nazev": "Bezpečnost v MHD", "text": "Kde stát, kam si sednout a co dělat, když se ve voze začne dít něco nepříjemného."},
+    {"ikona": "blesk", "nazev": "Blackout, evakuační zavazadlo a prvních 72 hodin", "text": "Co dělat, když vypadne proud, a co mít připravené, kdybyste museli rychle odejít."},
+    {"ikona": "ohen", "nazev": "Přežití a bushcraft", "text": "Oheň, voda, přístřeší. Základy, které se hodí na chatě i při delším výpadku."},
+    {"ikona": "ruka", "nazev": "Sebeobrana", "text": "Jednoduché a legální způsoby, jak se ubránit a hlavně jak se dostat pryč."},
+    {"ikona": "telefon", "nazev": "Práce s informacemi, přivolání pomoci a rozdělení rolí", "text": "Jak ověřit zprávu, komu volat, co říct a kdo ve skupině dělá co."},
+    {"ikona": "kriz", "nazev": "První pomoc a masivní krvácení", "text": "Škrtidlo, tlakový obvaz a první minuty, než dorazí záchranka."},
+    {"ikona": "lahvicka", "nazev": "Omamné a psychotropní látky", "text": "Jak poznat, že je něco špatně, a co dělat, když jde o kamaráda."}
+  ],
+  "vek": "Každé stanoviště má několik variant programu podle věku. Prvňáci dostanou jiný úkol než maturanti, dospělí jiný než oni.",
+  "vstup": [
+    {"kdo": "Školy a třídy", "jak": "Přihlásí se předem na exkurzi. Profesionálové je provedou celou zónou, ZŠ, SŠ i VŠ."},
+    {"kdo": "Jednotlivci a rodiny", "jak": "Přijdou rovnou na místo. Vstup je po slotech pro menší skupiny, aby se každý dostal na řadu."}
+  ]
+}

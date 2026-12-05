@@ -1,0 +1,7 @@
+{% macro hledacek(nazev, alt, sizes='(min-width: 900px) 46vw, 92vw', eager=None, popisek='', cls='') -%}
+<figure class="hledacek {{ cls }}">
+  <div class="hledacek-okno">{{ img(nazev, alt, sizes=sizes, eager=eager) }}</div>
+  <span class="hledacek-rohy" aria-hidden="true"></span>
+  {% if popisek %}<figcaption>{{ popisek }}</figcaption>{% endif %}
+</figure>
+{%- endmacro %}

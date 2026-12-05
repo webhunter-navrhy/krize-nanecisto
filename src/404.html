@@ -1,0 +1,14 @@
+{% extends "_base.html" %}
+{% set titulek = 'Stránka nenalezena – ' ~ site.nazev %}
+{% set noindex = true %}
+{% block obsah %}
+<section class="stranka-hlava chyba">
+  <div class="obal">
+    <div class="chyba-rys" aria-hidden="true">{% include "_rys.svg" %}</div>
+    <p class="stitek">Chyba 404</p>
+    <h1 class="display display-mensi">Tady nic není</h1>
+    <p class="perex">{{ 'Adresa se možná změnila. Zachovejte klid a vraťte se na úvod.'|t }}</p>
+    <div class="akce"><a class="tlacitko" href="{{ url('') }}">Na úvod</a></div>
+  </div>
+</section>
+{% endblock %}

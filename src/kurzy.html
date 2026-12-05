@@ -1,0 +1,113 @@
+{% extends "_base.html" %}
+{% from "_makra.html" import hledacek %}
+{% from "_ikony.html" import ikona %}
+{% set titulek = "Kurzy a školení krizové připravenosti pro školy, firmy a úřady | Krize nanečisto" %}
+{% set popis = "Školení na míru přímo u vás: radikalizace a aktivní útočník pro školy, deeskalace a první pomoc pro firmy a úřady, kurzy pro skupiny 15–25 lidí." %}
+{% set cesta = "kurzy/" %}
+{% block obsah %}
+<section class="stranka-hlava">
+  <div class="obal hlava-mriz">
+    <div>
+      <p class="stitek">Kurzy a školení</p>
+      <h1 class="display display-mensi">Nácvik přímo u vás</h1>
+      <p class="perex">{{ data.kurzy.perex|t }}</p>
+      <div class="akce"><a class="tlacitko" href="#poptavka">Poptat školení</a></div>
+    </div>
+    {{ hledacek('autobus.jpg', 'Autobus v noční ulici', sizes='(min-width: 900px) 40vw, 92vw', eager=True) }}
+  </div>
+</section>
+
+<section class="skupiny" id="skupiny-sekce" aria-labelledby="skupiny-h">
+  <div class="obal">
+    <h2 id="skupiny-h" class="nadpis">Pro koho školíme</h2>
+    <div class="zalozky" data-zalozky>
+      <div class="zalozky-lista" role="tablist" aria-label="Cílové skupiny">
+        {% for s in data.kurzy.skupiny %}
+        <button type="button" role="tab" id="tab-{{ s.id }}" aria-controls="{{ s.id }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if not loop.first %} tabindex="-1"{% endif %}>
+          <span class="zalozka-nazev">{{ s.nazev }}</span>
+          <span class="zalozka-kratce">{{ s.kratce }}</span>
+        </button>
+        {% endfor %}
+      </div>
+      {% for s in data.kurzy.skupiny %}
+      <div class="zalozka-panel" role="tabpanel" id="{{ s.id }}" aria-labelledby="tab-{{ s.id }}" tabindex="0">
+        <div class="panel-mriz">
+          <div>
+            <h3 class="panel-nazev">{{ s.nazev }}</h3>
+            <p class="perex">{{ s.text|t }}</p>
+            <a class="odkaz-sipka" href="#poptavka" data-poptat="{{ s.nazev }}">Poptat školení pro {{ s.nazev|lower }} {{ ikona('sipka') }}</a>
+          </div>
+          <div>
+            <p class="stitek">Témata</p>
+            <ul class="temata">
+              {% for t in s.temata %}<li>{{ t|t }}</li>{% endfor %}
+            </ul>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="papir forma-sekce" aria-labelledby="forma-h">
+  <div class="obal">
+    <h2 id="forma-h" class="nadpis">Jak školení probíhá</h2>
+    <p class="perex">{{ 'Každé téma má stejnou kostru. Nejdřív porozumět, potom si to vyzkoušet, nakonec obstát pod tlakem.'|t }}</p>
+    <ol class="postup">
+      {% for f in data.kurzy.forma %}
+      <li><h3>{{ f.nazev }}</h3><p>{{ f.text|t }}</p></li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="partneri" aria-labelledby="partneri-h">
+  <div class="obal partneri-mriz">
+    <h2 id="partneri-h" class="nadpis">Lektoři a partneři</h2>
+    <div>
+      <p class="perex">{{ 'Lektoři mají zkušenosti ze státních bezpečnostních složek. Školíme ve spolupráci s experty na bezpečnost, přežití a deeskalaci.'|t }}</p>
+      <ul class="partneri-seznam">
+        <li><a href="https://vranaresponse.cz" rel="noopener"><strong>Vrána Response</strong><span>bezpečnost a krizová připravenost</span>{{ ikona('sipka') }}</a></li>
+        <li><div><strong>Corty</strong><span>odkaz doplníme</span></div></li>
+        <li><div><strong>Další profesionálové</strong><span>{{ 'představíme s jejich souhlasem'|t }}</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="prihlaska" id="poptavka" aria-labelledby="popt-h">
+  <div class="obal formular-mriz">
+    <div>
+      <h2 id="popt-h" class="nadpis">Poptávka školení</h2>
+      <p class="perex">{{ 'Napište, kdo jste, kolik vás je a co vás zajímá. Sestavíme plán podle témat, lidí, času a počtu poboček.'|t }}</p>
+      <p class="tlumene">Nebo rovnou na <a href="mailto:{{ site.kontakt.email }}">{{ site.kontakt.email }}</a>.</p>
+    </div>
+    <form class="formular" method="post" data-endpoint="{{ site.formular.endpoint }}" data-demo="{{ 1 if site.formular.demo or not site.formular.endpoint else 0 }}">
+      <div class="pole-mriz">
+        <label class="pole">Pro koho
+          <select name="skupina" data-skupina>
+            {% for s in data.kurzy.skupiny %}<option>{{ s.nazev }}</option>{% endfor %}
+          </select>
+        </label>
+        <label class="pole">Organizace <input name="organizace" autocomplete="organization"></label>
+        <label class="pole">Počet lidí <input name="pocet" type="number" min="1" inputmode="numeric"></label>
+        <label class="pole">Počet poboček <input name="pobocky" type="number" min="1" inputmode="numeric"></label>
+        <fieldset class="pole pole-cele volby volby-temata">
+          <legend>Témata, která vás zajímají</legend>
+          {% for t in ["situační pozornost a deeskalace", "aktivní útočník", "radikalizace", "první pomoc a krvácení", "blackout a 72 hodin", "krizová komunikace", "sebeobrana", "bezpečnost v MHD"] %}
+          <label><input type="checkbox" name="temata" value="{{ t }}"> {{ t|t }}</label>
+          {% endfor %}
+        </fieldset>
+        <label class="pole">Jméno <input name="jmeno" required autocomplete="name"></label>
+        <label class="pole">E-mail <input name="email" type="email" required autocomplete="email"></label>
+        <label class="pole pole-cele">Poznámka <textarea name="zprava" rows="3"></textarea></label>
+      </div>
+      <div class="past" aria-hidden="true"><label>Nevyplňovat <input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+      <input type="hidden" name="_subject" value="Poptávka školení – Krize nanečisto">
+      <button type="submit" class="tlacitko">Odeslat poptávku</button>
+      <p class="formular-stav" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+{% endblock %}

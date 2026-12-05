@@ -1,0 +1,85 @@
+{
+  "slug": "krize-nanecisto",
+  "firma": "Krize nanečisto z.s.",
+  "obor": [
+    "krizová připravenost jednotlivců a civilní společnosti",
+    "edukační a zážitková zóna na ASD FESTu",
+    "bezpečnostní školení pro školy, firmy a úřady",
+    "prodej evakuačních zavazadel, emergency kitů a EDC"
+  ],
+  "zadavatel": "Ing. Valérie Čížková (Bite Marks Media), WhatsApp 5. 12. 2026; sesterský projekt k Vrána Response a ASD Festu. Klientce nic nepíšeme, komunikuje Rafael.",
+  "mesto": "Praha (akce na PVA EXPO PRAHA); školení přímo u klienta",
+  "ico": "",
+  "ico_poznamka": "ARES 5. 12. 2026: subjekt „Krize nanečisto“ nenalezen (spolek možná teprve vzniká), IČO na webu nevedeme",
+  "kontakty": {
+    "email": "valerie.cizkova@krizenanecisto.cz",
+    "telefon": "",
+    "zdroj": "podklady/brief-krize-nanecisto.docx (PRO SKUPINY)"
+  },
+  "cilova_skupina": "jednotlivci a rodiny, skupiny 15–25 osob, školy (ZŠ, SŠ, VŠ), firmy (pobočky, recepce, centrály), úřady",
+  "ton": "věcný, klidný, prakticky orientovaný; výslovně NE „zabijáci, vojáci a tvrďáci“ – možnosti řešení, práce s informacemi, vyhodnocení rizik, rozhodování",
+  "prani": [
+    "hlavní sekce „Zóna Krize nanečisto – ASD FEST“ s kontaktem a přihláškou na exkurzi",
+    "„Kurzy Krize nanečisto – školy, firmy, úřady“ s poptávkou školení na míru",
+    "„Evakuační a emergency zavazadla“ s e-shopem",
+    "záložka „EDUKACE“ s články a videi"
+  ],
+  "logo": {
+    "soubory": [
+      "podklady/logo.svg – bílý wordmark KRIZ + tři linky (E) / NANEČISTO; čistá kopie static/img/logo-bile.svg, tmavá static/img/logo-cerne.svg",
+      "podklady/rys-cerveny.jpg – rys v hledáčku; potrace → static/img/znak.svg (červené závorky + bílý rys), rys-cerveny.svg, rys-bily.svg, src/_rys.svg (currentColor)",
+      "static/img/favicon.svg – znak na černé"
+    ]
+  },
+  "barvy": {
+    "cervena": "#E10600",
+    "cerna": "#0B0B0B",
+    "grafit": "#3A3A3A",
+    "svetla": "#E6E6E6",
+    "zdroj": "podklady/brand-board.jpg (Barevná paleta)"
+  },
+  "pismo": {
+    "brand": "Montserrat Extended + Montserrat (brand board)",
+    "web": "Montserrat variabilní 400–900, self-host latin + latin-ext; „Extended“ řez na Google Fonts není, šířku nahrazuje prostrkání verzálek"
+  },
+  "claim": "PŘIPRAVENOST / ZNALOSTI / ODOLNOST (brand board)",
+  "fotky_klienta": "žádné; brand board je AI vizualizace (nepoužívat na web). Na webu ilustrační CC0 ze StockSnap, img/zdroje.txt",
+  "fakta": {
+    "mise": "zvýšit připravenost jednotlivců a civilní společnosti na krizové a nečekané situace (docx)",
+    "zona": "edukační a zážitková zóna „Krize nanečisto“ v programu ASD FESTu (docx)",
+    "asd_fest": "3.–5. 11. 2027, PVA EXPO PRAHA (docx, PRO JEDNOTLIVCE)",
+    "stanoviste": "8 témat zóny: situační pozornost, prevence a deeskalace; bezpečnost v MHD; blackout, evakuační zavazadlo, prvních 72 h; přežití a bushcraft; sebeobrana; práce s informacemi, přivolání pomoci, rozdělení rolí; první pomoc a masivní krvácení; omamné a psychotropní látky (docx)",
+    "varianty_veku": "každé stanoviště má několik variant programu podle věku (docx)",
+    "vstup": "školy a třídy se hlásí na exkurzi; jednotlivci na místě formou slotů pro skupiny s omezeným počtem osob (docx)",
+    "exkurze": "pro ZŠ, SŠ i VŠ, vedou profesionálové celou zónou (docx)",
+    "skupiny": "15–25 osob → individuální školení na míru (docx)",
+    "partneri": "Vrána Response, Corty a další profesionálové (docx)",
+    "lektori": "zkušení profíci s praxí u státních bezpečnostních složek (docx)",
+    "forma": "teorie, praxe, kazuistika, práce v klidu i ve stresu (docx)",
+    "skoly": "varovné signály a radikalizace, barikádování, aktivní útočník, Uteč–Schovej se–Bojuj, role a krizová komunikace, šikana, bezpečnost dětí v MHD (docx)",
+    "firmy": "pravidelná i jednorázová školení, pobočky, recepce, centrály; plán podle témat, lidí, kazuistiky, času, počtu poboček (docx)",
+    "urady": "deeskalace, krizová komunikace, přivolání pomoci, role, základy sebeobrany; školení přímo u nich (docx)",
+    "eshop": "odborně sestavená evakuační zavazadla („Krize nanečisto batohy“), emergency kity, EDC (docx)",
+    "edukace": "články, rozhovory, videa, materiály ke stažení připravené s experty (docx)",
+    "proc": "skleněná stěna není zeď; voda je i v boileru; škrtidlo může rozhodnout o životě; správné pořadí informací při volání IZS (docx)"
+  },
+  "zdroje": [
+    "podklady/brief-krize-nanecisto.docx",
+    "podklady/logo.svg",
+    "podklady/brand-board.jpg",
+    "podklady/rys-*.jpg",
+    "img/zdroje.txt (StockSnap CC0)"
+  ],
+  "chybi": [
+    "IČO a sídlo spolku (v ARES zatím nenalezen) – patička a JSON-LD",
+    "skutečné fotky ze zóny a ze školení (zatím ilustrační CC0 bez lidí v akci)",
+    "e-shop: sestavy batohů a kitů, fotky produktů, ceny, doprava a platba (zatím předobjednávka bez cen)",
+    "Edukace: první články, videa a materiály ke stažení (zatím témata „připravujeme“)",
+    "telefon a sociální sítě (IG, FB, YouTube)",
+    "kdo jsou lektoři – jména/portréty, jestli je chtějí uvádět",
+    "web a logo Corty (odkaz u partnerů)",
+    "kapacita a časy slotů na ASD FESTu, cena exkurze (je zdarma?)",
+    "doména krizenanecisto.cz – zatím neodpovídá; kam vést formuláře",
+    "texty hotspotů v půdorysu bytu a seznam do evakuačního zavazadla = návrh textu ke kontrole"
+  ]
+}

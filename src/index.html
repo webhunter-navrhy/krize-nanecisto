@@ -1,0 +1,168 @@
+{% extends "_base.html" %}
+{% from "_makra.html" import hledacek %}
+{% from "_ikony.html" import ikona %}
+{% set titulek = "Krize nanečisto – krizová připravenost pro lidi, školy, firmy a úřady" %}
+{% set cesta = "" %}
+{% block obsah %}
+
+<section class="uvod">
+  <div class="obal uvod-mriz">
+    <div class="uvod-text">
+      <p class="stitek">Zážitková zóna · exkurze · školení</p>
+      <h1 class="display">Na krizi se dá připravit</h1>
+      <p class="perex">{{ 'Zvyšujeme připravenost jednotlivců i celé společnosti na krizové a nečekané situace. Bez strašení a bez hraní na vojáky: s informacemi, nácvikem a klidnou hlavou.'|t }}</p>
+      <div class="akce">
+        <a class="tlacitko" href="{{ url('zona') }}#prihlaska">Přihlásit školu na exkurzi</a>
+        <a class="odkaz-sipka" href="{{ url('kurzy') }}">Školení pro firmy a úřady {{ ikona('sipka') }}</a>
+      </div>
+    </div>
+    {{ hledacek('svitilna-hvezdy.jpg', 'Člověk se svítilnou pod noční oblohou', sizes='(min-width: 900px) 42vw, 92vw', eager=True, cls='uvod-foto') }}
+  </div>
+  <div class="obal">
+    <a class="pas" href="{{ url('zona') }}">
+      <span class="pas-nazev">Zóna Krize nanečisto na {{ site.akce.nazev }}u</span>
+      <span class="pas-termin">{{ site.akce.termin }}</span>
+      <span class="pas-misto">{{ site.akce.misto }}</span>
+      <span class="pas-odkaz">Co v zóně zažijete {{ ikona('sipka') }}</span>
+    </a>
+  </div>
+</section>
+
+<section class="proc" id="proc" aria-labelledby="proc-h">
+  <div class="obal">
+    <div class="proc-hlava">
+      <h2 id="proc-h" class="nadpis">Někdy stačí tak málo</h2>
+      <div class="proc-text">
+        <p>{{ 'Uvědomit si, že skleněná stěna není zeď, že vodu máme i v boileru, že škrtidlo může rozhodnout o životě. Stejně jako správné pořadí informací při volání IZS.'|t }}</p>
+        <p class="tlumene">{{ data.byt.uvod|t }}</p>
+      </div>
+    </div>
+
+    <div class="blackout" data-blackout>
+      <div class="byt" data-byt>
+        <div class="byt-vrstva byt-tma">{% include "_byt.svg" %}</div>
+        <div class="byt-vrstva byt-svetlo">{% include "_byt.svg" %}</div>
+        {% for m in data.byt.mista %}
+        <button type="button" class="bod" style="--bx:{{ m.x / 10 }}%;--by:{{ (m.y / 6.4)|round(2) }}%" data-bod="{{ m.id }}" aria-controls="byt-panel" aria-label="{{ m.nazev }}"><span class="bod-tecka" aria-hidden="true"></span></button>
+        {% endfor %}
+        <p class="byt-napoveda" aria-hidden="true">Posviťte si kurzorem · klikněte na místo v závorkách</p>
+      </div>
+      <div class="byt-panel" id="byt-panel">
+        <div class="byt-detail" aria-live="polite">
+          <div class="byt-vychozi" data-detail="">
+            <p class="stitek">Byt při blackoutu</p>
+            <p class="byt-titulek">Vypadl proud. Kde začnete?</p>
+            <p>{{ 'Najděte v bytě šest míst. U každého je jedna věc, kterou je dobré vědět dřív, než ji budete potřebovat.'|t }}</p>
+          </div>
+          {% for m in data.byt.mista %}
+          <div class="byt-misto" data-detail="{{ m.id }}" hidden>
+            <p class="stitek">{{ m.nazev }}</p>
+            <p class="byt-titulek">{{ m.titulek|t }}</p>
+            <p>{{ m.text|t }}</p>
+            {% if m.odkaz is defined %}<a class="odkaz-sipka" href="{{ url(m.odkaz) }}">Evakuační zavazadla {{ ikona('sipka') }}</a>{% endif %}
+          </div>
+          {% endfor %}
+        </div>
+        <div class="byt-rejstrik">
+          <p class="stitek">Nalezeno <span data-pocet>0</span> ze {{ data.byt.mista|length }}</p>
+          <ul>
+          {% for m in data.byt.mista %}<li><button type="button" data-bod="{{ m.id }}">{{ m.nazev }}</button></li>{% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="proc-postoj">
+      <p class="citat">{{ 'Naším cílem není udělat z vás zabijáky, vojáky a tvrďáky, kteří se sprchují ledovou vodou a neznají strach.'|t }}</p>
+      <p>{{ 'Chceme vám ukázat možnosti řešení krizových situací, naučit vás pracovat s informacemi, vyhodnotit rizika a správně se rozhodnout. Ve skupině, v rodině i sami za sebe.'|t }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="zona-upoutavka" aria-labelledby="zona-h">
+  <div class="obal zona-mriz">
+    <div>
+      <p class="stitek">{{ site.akce.nazev }} · {{ site.akce.termin }} · {{ site.akce.misto }}</p>
+      <h2 id="zona-h" class="nadpis">Osm stanovišť, jedna zóna</h2>
+      <p class="perex">{{ data.zona.perex|t }}</p>
+      <p>{{ data.zona.vek|t }}</p>
+      <div class="akce">
+        <a class="tlacitko" href="{{ url('zona') }}">Zóna na {{ site.akce.nazev }}u</a>
+      </div>
+    </div>
+    <ol class="stanoviste-seznam">
+      {% for s in data.zona.stanoviste %}
+      <li><span class="mini-hledacek">{{ ikona(s.ikona) }}</span><span>{{ s.nazev|t }}</span></li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="pro-koho" aria-labelledby="koho-h">
+  <div class="obal">
+    <h2 id="koho-h" class="nadpis">Pro koho</h2>
+    <ul class="rejstrik">
+      <li><a href="{{ url('zona') }}"><span class="rejstrik-kdo">Jednotlivci a rodiny</span><span class="rejstrik-co">{{ 'Přijďte na ASD FEST a projděte si zónou na vlastní kůži.'|t }}</span>{{ ikona('sipka') }}</a></li>
+      <li><a href="{{ url('kurzy') }}#skupiny"><span class="rejstrik-kdo">Skupiny 15–25 lidí</span><span class="rejstrik-co">{{ 'Navštivte nás na festivalu, nebo si domluvte školení na míru jen pro vás.'|t }}</span>{{ ikona('sipka') }}</a></li>
+      <li><a href="{{ url('kurzy') }}#skoly"><span class="rejstrik-kdo">Školy</span><span class="rejstrik-co">{{ 'Exkurze zónou a školení: od radikalizace a aktivního útočníka po šikanu a bezpečí dětí v MHD.'|t }}</span>{{ ikona('sipka') }}</a></li>
+      <li><a href="{{ url('kurzy') }}#firmy"><span class="rejstrik-kdo">Firmy</span><span class="rejstrik-co">{{ 'Pravidelná i jednorázová školení pro pobočky, recepce a centrály, plán na míru.'|t }}</span>{{ ikona('sipka') }}</a></li>
+      <li><a href="{{ url('kurzy') }}#urady"><span class="rejstrik-kdo">Úřady</span><span class="rejstrik-co">{{ 'Deeskalace, krizová komunikace a přivolání pomoci přímo u vás, v prostředí, které znáte.'|t }}</span>{{ ikona('sipka') }}</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="lektori" aria-labelledby="lektori-h">
+  <div class="obal lektori-mriz">
+    {{ hledacek('paprsek-tma.jpg', 'Paprsek světla ve tmě', sizes='(min-width: 900px) 40vw, 92vw') }}
+    <div>
+      <h2 id="lektori-h" class="nadpis">Kdo vás povede</h2>
+      <p class="perex">{{ 'Zkušení profíci s praxí u státních bezpečnostních složek. Spolupracujeme s Vrána Response, Corty a dalšími experty na bezpečnost, přežití a deeskalaci.'|t }}</p>
+      <dl class="forma">
+        {% for f in data.kurzy.forma %}<div><dt>{{ f.nazev }}</dt><dd>{{ f.text|t }}</dd></div>{% endfor %}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="papir zavazadla-upoutavka" aria-labelledby="zav-h">
+  <div class="obal zav-mriz">
+    <div>
+      <p class="stitek">Evakuační a emergency zavazadla</p>
+      <h2 id="zav-h" class="nadpis">Sbalené dřív, než ho budete potřebovat</h2>
+      <p class="perex">{{ data.produkty.perex|t }}</p>
+      <ul class="zav-seznam">
+        {% for p in data.produkty.polozky %}<li><strong>{{ p.nazev }}</strong> <span>{{ p.typ }}</span></li>{% endfor %}
+      </ul>
+      <div class="akce"><a class="tlacitko" href="{{ url('zavazadla') }}">Zavazadla a seznam na 72&nbsp;hodin</a></div>
+    </div>
+    {{ hledacek('kompas.jpg', 'Kompas na mapě', sizes='(min-width: 900px) 40vw, 92vw') }}
+  </div>
+</section>
+
+<section class="edukace-upoutavka" aria-labelledby="edu-h">
+  <div class="obal">
+    <div class="edu-hlava">
+      <h2 id="edu-h" class="nadpis">Edukace</h2>
+      <p class="perex">{{ data.edukace.perex|t }}</p>
+    </div>
+    <ul class="edu-radky">
+      {% for e in data.edukace.polozky[:4] %}
+      <li><span class="edu-typ">{{ e.typ }} · {{ e.tema }}</span><span class="edu-nazev">{{ e.nazev|t }}</span><span class="edu-stav">připravujeme</span></li>
+      {% endfor %}
+    </ul>
+    <a class="odkaz-sipka" href="{{ url('edukace') }}">Všechna témata {{ ikona('sipka') }}</a>
+  </div>
+</section>
+
+<section class="kontakt-vyzva" aria-labelledby="kont-h">
+  <div class="obal kontakt-mriz">
+    <div>
+      <h2 id="kont-h" class="nadpis">Domluvíme exkurzi nebo školení</h2>
+      <p class="perex">{{ 'Napište, kolik vás je, kdo jste a co vás zajímá. Ozveme se s návrhem programu.'|t }}</p>
+      <a class="velky-mail" href="mailto:{{ site.kontakt.email }}">{{ site.kontakt.email }}</a>
+      <div class="akce"><a class="tlacitko" href="{{ url('kontakt') }}">Napsat zprávu</a></div>
+    </div>
+    <div class="kontakt-rys" aria-hidden="true">{% include "_rys.svg" %}</div>
+  </div>
+</section>
+{% endblock %}
