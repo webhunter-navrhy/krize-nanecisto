@@ -1,9 +1,9 @@
 {
   "perex": "Odborně sestavená zavazadla podle toho, co se učí v zóně. Žádné vybavení do počtu, jen to, co v prvních hodinách opravdu použijete.",
   "polozky": [
-    {"id": "batoh", "nazev": "Krize nanečisto batoh", "typ": "Evakuační zavazadlo", "text": "Batoh na prvních 72 hodin mimo domov. Voda, jídlo, světlo, teplo, hygiena, první pomoc, kopie dokladů.", "foto": "kompas.jpg"},
-    {"id": "kit", "nazev": "Emergency kit", "typ": "Do auta, kanceláře, na chatu", "text": "Kompaktní sada pro první minuty: první pomoc včetně škrtidla, světlo, termofólie, voda.", "foto": "naradi.jpg"},
-    {"id": "edc", "nazev": "EDC", "typ": "Everyday carry", "text": "Věci na každý den, které nosíte u sebe: svítilna, nůž nebo multitool, malá lékárnička.", "foto": "nuz-sekera.jpg"}
+    {"id": "batoh", "nazev": "Krize nanečisto batoh", "typ": "Evakuační zavazadlo", "text": "Batoh na prvních 72 hodin mimo domov. Voda, jídlo, světlo, teplo, hygiena, první pomoc, kopie dokladů.", "foto": "batoh-obsah.jpg"},
+    {"id": "kit", "nazev": "Emergency kit", "typ": "Do auta, kanceláře, na chatu", "text": "Kompaktní sada pro první minuty: první pomoc včetně škrtidla, světlo, termofólie, voda.", "foto": "kit-auto.jpg"},
+    {"id": "edc", "nazev": "EDC", "typ": "Everyday carry", "text": "Věci na každý den, které nosíte u sebe: svítilna, nůž nebo multitool, malá lékárnička.", "foto": "edc.jpg"}
   ],
   "seznam": [
     {"skupina": "Doklady a peníze", "veci": ["občanský průkaz a kartička pojišťovny (nebo kopie)", "hotovost v drobných", "seznam důležitých telefonních čísel na papíře"]},
