@@ -6,7 +6,11 @@
   "base": "/krize-nanecisto/",
   "lang": "cs",
   "popis": "Krizová připravenost bez strašení: zážitková zóna na ASD FESTu, exkurze pro školy a školení pro firmy a úřady. Blackout, první pomoc, MHD, deeskalace.",
-  "claim": ["Připravenost", "Znalosti", "Odolnost"],
+  "claim": [
+    "Připravenost",
+    "Znalosti",
+    "Odolnost"
+  ],
   "navrh": true,
   "domena": "krizenanecisto.cz",
   "og_image": "hero-blackout.jpg",
@@ -17,18 +21,65 @@
   "kontakt": {
     "email": "valerie.cizkova@krizenanecisto.cz",
     "telefon": "",
-    "adresa": {"ulice": "", "psc": "", "mesto": "", "zeme": "CZ"}
+    "adresa": {
+      "ulice": "",
+      "psc": "",
+      "mesto": "",
+      "zeme": "CZ"
+    },
+    "osoby": [
+      {
+        "jmeno": "Valérie Čížková",
+        "role": "",
+        "email": "valerie.cizkova@krizenanecisto.cz",
+        "telefon": ""
+      },
+      {
+        "jmeno": "",
+        "role": "",
+        "email": "",
+        "telefon": ""
+      }
+    ]
   },
   "oteviraci_doba": [],
   "sameas": [],
   "cenove_rozpeti": "",
-  "formular": {"endpoint": "", "demo": true, "predmet": "Zpráva z webu Krize nanečisto"},
-  "akce": {"nazev": "ASD FEST", "termin": "3.–5. 11. 2027", "misto": "PVA EXPO PRAHA"},
+  "formular": {
+    "endpoint": "",
+    "demo": true,
+    "predmet": "Zpráva z webu Krize nanečisto"
+  },
+  "akce": {
+    "nazev": "ASD FEST",
+    "termin": "3.–5. 11. 2027",
+    "misto": "PVA EXPO PRAHA"
+  },
   "nav": [
-    {"text": "Zóna na ASD FESTu", "kratce": "Zóna", "href": "zona"},
-    {"text": "Kurzy", "kratce": "Kurzy", "href": "kurzy"},
-    {"text": "Zavazadla", "kratce": "Zavazadla", "href": "zavazadla"},
-    {"text": "Edukace", "kratce": "Edukace", "href": "edukace"},
-    {"text": "Kontakt", "kratce": "Kontakt", "href": "kontakt"}
+    {
+      "text": "Zóna na ASD FESTu",
+      "kratce": "Zóna",
+      "href": "zona"
+    },
+    {
+      "text": "Kurzy",
+      "kratce": "Kurzy",
+      "href": "kurzy"
+    },
+    {
+      "text": "Zavazadla",
+      "kratce": "Zavazadla",
+      "href": "zavazadla"
+    },
+    {
+      "text": "Edukace",
+      "kratce": "Edukace",
+      "href": "edukace"
+    },
+    {
+      "text": "Kontakt",
+      "kratce": "Kontakt",
+      "href": "kontakt"
+    }
   ]
 }

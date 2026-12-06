@@ -528,3 +528,13 @@ main > section { padding-block: var(--sekce); overflow-x: clip; }
 }
 
 .velky-mail { display: inline-block; padding-block: .35rem; }
+
+/* Kontaktní osoby */
+.kontakt-osoby { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; max-width: 56rem; }
+.kontakt-osoby li { display: flex; flex-direction: column; gap: .35rem; padding: 1.25rem 0 0; border-top: 2px solid var(--cervena); }
+.kontakt-osoby .stitek { margin: 0 0 .25rem; }
+.osoba-jmeno { margin: 0; font-size: clamp(1.15rem, 1rem + .6vw, 1.5rem); font-weight: 700; }
+.kontakt-osoby a { width: fit-content; text-decoration: underline; text-decoration-color: var(--cervena); text-underline-offset: .2em; padding-block: .35rem; overflow-wrap: anywhere; }
+.kontakt-osoby a:hover { color: var(--cervena); }
+.osoba-doplnime { color: var(--tlumeny); font-style: italic; font-weight: 400; }
+@media (max-width: 640px) { .kontakt-osoby { grid-template-columns: 1fr; } }

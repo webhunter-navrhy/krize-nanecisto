@@ -10,9 +10,9 @@
     {"ikona": "kriz", "nazev": "První pomoc a masivní krvácení", "text": "Škrtidlo, tlakový obvaz a první minuty, než dorazí záchranka."},
     {"ikona": "lahvicka", "nazev": "Omamné a psychotropní látky", "text": "Jak poznat, že je něco špatně, a co dělat, když jde o kamaráda."}
   ],
-  "vek": "Každé stanoviště má několik variant programu podle věku. Prvňáci dostanou jiný úkol než maturanti, dospělí jiný než oni.",
+  "vek": "Program pro školy je určený dětem od II. stupně základní školy. Každé stanoviště má několik variant podle věku: šesťáci dostanou jiný úkol než maturanti, dospělí jiný než oni.",
   "vstup": [
-    {"kdo": "Školy a třídy", "jak": "Přihlásí se předem na exkurzi. Profesionálové je provedou celou zónou, ZŠ, SŠ i VŠ."},
+    {"kdo": "Školy a třídy", "jak": "Přihlásí se předem na exkurzi. Profesionálové je provedou celou zónou. Pro II. stupeň ZŠ, SŠ i VŠ."},
     {"kdo": "Jednotlivci a rodiny", "jak": "Přijdou rovnou na místo. Vstup je po slotech pro menší skupiny, aby se každý dostal na řadu."}
   ]
 }
