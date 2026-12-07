@@ -554,3 +554,7 @@ main > section { padding-block: var(--sekce); overflow-x: clip; }
 .rezervace-vyzva p { font-weight: 700; font-size: clamp(1.05rem, .95rem + .4vw, 1.3rem); line-height: 1.4; max-width: 38rem; margin: 0; color: var(--cerna); }
 @media (max-width: 760px) { .pas.zona-ton { padding-inline: 1rem; } }
 .zona-mriz .stanoviste-seznam + .zdarma-pruh { max-width: none; margin-top: 2rem; }
+
+/* Valérie 7. 12. 21:35: vpravo dva odstavce */
+.postoj-text p { color: var(--tlumeny); font-size: 1.1rem; margin: 0; }
+.postoj-text p + p { margin-top: 1.1rem; }
