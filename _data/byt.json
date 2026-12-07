@@ -1,54 +1,54 @@
 {
- "uvod": "V zóně si projdete modelové situace v bytě při blackoutu. Tady si to můžete zkusit první: posviťte si na byt a najděte šest míst, která v krizi rozhodují.",
- "mista": [
-  {
-   "id": "sklo",
-   "x": 310,
-   "y": 110,
-   "nazev": "Prosklená stěna",
-   "titulek": "Skleněná stěna není zeď",
-   "text": "Velké okno nebo prosklená stěna na balkon působí jako pevná hranice, ale proti tlakové vlně, střepům ani výstřelu vás neochrání. Úkryt hledejte za nosnou zdí, ideálně v místnosti bez oken."
-  },
-  {
-   "id": "boiler",
-   "x": 905,
-   "y": 372,
-   "nazev": "Boiler",
-   "titulek": "Voda je i v boileru",
-   "text": "Když přestane téct voda, v bojleru vám zůstane desítky litrů. Vědět, jak ji bezpečně vypustit, je rozdíl mezi panikou a klidným večerem."
-  },
-  {
-   "id": "lekarnicka",
-   "x": 818,
-   "y": 584,
-   "nazev": "Lékárnička",
-   "titulek": "Škrtidlo může rozhodnout o životě",
-   "text": "Při masivním krvácení jsou rozhodující minuty, než dorazí záchranka. Škrtidlo v lékárničce a jistota, že ho umíte přiložit, se nacvičuje u stanoviště první pomoci."
-  },
-  {
-   "id": "telefon",
-   "x": 265,
-   "y": 305,
-   "nazev": "Telefon",
-   "titulek": "Volání na 112: záleží na pořadí",
-   "text": "Co se stalo, kde, kolik lidí, v jakém jsou stavu. Správné pořadí informací ušetří dispečinku čas, který pak chybí na místě. V zóně si hovor vyzkoušíte nanečisto."
-  },
-  {
-   "id": "svitilna",
-   "x": 665,
-   "y": 95,
-   "nazev": "Svítilna u postele",
-   "titulek": "Svítilna je víc než světlo",
-   "text": "Při výpadku proudu je první věc, po které sáhnete. Silná svítilna nebo pepřový sprej jsou zároveň legální bezpečnostní prvky – pokud víte, jak je použít."
-  },
-  {
-   "id": "predsin",
-   "x": 615,
-   "y": 548,
-   "nazev": "Předsíň",
-   "titulek": "Prvních 72 hodin",
-   "text": "Zabalené evakuační zavazadlo u dveří znamená, že při evakuaci nehledáte doklady, léky a nabíječku po celém bytě. Co do něj patří, najdete u zavazadel.",
-   "odkaz": "zavazadla"
-  }
- ]
+  "uvod": "V zóně si projdete modelové situace v bytě při blackoutu. Tady si to můžete zkusit první: posviťte si na byt a najděte šest míst, která v krizi rozhodují.",
+  "mista": [
+    {
+      "id": "sklo",
+      "x": 310,
+      "y": 110,
+      "nazev": "Prosklená stěna",
+      "titulek": "Skleněná stěna není zeď",
+      "text": "Velké okno nebo prosklená stěna na balkon působí jako pevná hranice, ale proti tlakové vlně, střepům ani výstřelu vás neochrání. Úkryt hledejte za nosnou zdí, ideálně v místnosti bez oken."
+    },
+    {
+      "id": "boiler",
+      "x": 905,
+      "y": 372,
+      "nazev": "Boiler",
+      "titulek": "Voda je i v boileru",
+      "text": "Když přestane téct voda, v bojleru vám zůstane desítky litrů. Vědět, jak ji bezpečně vypustit, je rozdíl mezi panikou a klidným večerem."
+    },
+    {
+      "id": "lekarnicka",
+      "x": 818,
+      "y": 584,
+      "nazev": "Lékárnička",
+      "titulek": "Škrtidlo může rozhodnout o životě",
+      "text": "Při masivním krvácení jsou rozhodující minuty, než dorazí záchranka. Škrtidlo v lékárničce a jistota, že ho umíte přiložit, se nacvičuje u stanoviště první pomoci."
+    },
+    {
+      "id": "telefon",
+      "x": 265,
+      "y": 305,
+      "nazev": "Telefon",
+      "titulek": "Volání na 112: záleží na pořadí",
+      "text": "Co se stalo, kde, kolik lidí, v jakém jsou stavu. Správné pořadí informací ušetří dispečinku čas, který pak chybí na místě. V zóně si hovor vyzkoušíte nanečisto."
+    },
+    {
+      "id": "svitilna",
+      "x": 665,
+      "y": 95,
+      "nazev": "Svítilna u postele",
+      "titulek": "Svítilna je víc než světlo",
+      "text": "Při výpadku proudu je první věc, po které sáhnete. Silná svítilna nebo pepřový sprej jsou zároveň legální bezpečnostní prvky – pokud víte, jak je použít."
+    },
+    {
+      "id": "predsin",
+      "x": 615,
+      "y": 548,
+      "nazev": "Evakuační zavazadlo",
+      "titulek": "Prvních 72 hodin",
+      "text": "Zabalené evakuační zavazadlo u dveří znamená, že při evakuaci nehledáte doklady, léky a nabíječku po celém bytě. Co do něj patří, najdete u zavazadel.",
+      "odkaz": "zavazadla"
+    }
+  ]
 }
