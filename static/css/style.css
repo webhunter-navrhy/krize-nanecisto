@@ -553,3 +553,4 @@ main > section { padding-block: var(--sekce); overflow-x: clip; }
 .rezervace-vyzva { margin-top: 2.5rem; display: flex; flex-wrap: wrap; gap: 1.2rem 2rem; align-items: center; justify-content: space-between; padding: 1.4rem 1.6rem; background: #fff; border-left: 4px solid var(--cervena); }
 .rezervace-vyzva p { font-weight: 700; font-size: clamp(1.05rem, .95rem + .4vw, 1.3rem); line-height: 1.4; max-width: 38rem; margin: 0; color: var(--cerna); }
 @media (max-width: 760px) { .pas.zona-ton { padding-inline: 1rem; } }
+.zona-mriz .stanoviste-seznam + .zdarma-pruh { max-width: none; margin-top: 2rem; }

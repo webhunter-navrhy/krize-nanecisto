@@ -82,21 +82,22 @@
 <section class="zona-upoutavka zona-ton" aria-labelledby="zona-h">
   <div class="obal zona-mriz">
     <div>
-      <p class="znacka-zona">Jen na {{ site.akce.nazev }}u</p>
       <p class="stitek">{{ site.akce.nazev }} · {{ site.akce.termin }} · {{ site.akce.misto }}</p>
       <h2 id="zona-h" class="nadpis">Osm stanovišť, jedna zóna</h2>
       <p class="perex">{{ data.zona.perex|t }}</p>
       <p>{{ data.zona.vek|t }}</p>
-      {% if data.zona.zdarma %}<p class="zdarma-pruh">{{ data.zona.zdarma|t }}</p>{% endif %}
       <div class="akce">
         <a class="tlacitko" href="{{ url('zona') }}">Zóna na {{ site.akce.nazev }}u</a>
       </div>
     </div>
+    <div>
     <ol class="stanoviste-seznam">
       {% for s in data.zona.stanoviste %}
       <li><span class="mini-hledacek">{{ ikona(s.ikona) }}</span><span>{{ s.nazev|t }}</span></li>
       {% endfor %}
     </ol>
+    {% if data.zona.zdarma %}<p class="zdarma-pruh">{{ data.zona.zdarma|t }}</p>{% endif %}
+    </div>
   </div>
 </section>
 

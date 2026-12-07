@@ -12,7 +12,7 @@
     <ul class="kontakt-osoby" aria-label="Kontaktní osoby">
       {% for o in site.kontakt.osoby %}
       <li>
-        <p class="stitek">Kontaktní osoba{% if o.role %} · {{ o.role }}{% endif %}</p>
+        {% if o.role %}<p class="stitek">{{ o.role }}</p>{% endif %}
         {% if o.jmeno %}<p class="osoba-jmeno">{{ o.jmeno }}</p>{% else %}<p class="osoba-jmeno osoba-doplnime">Jméno doplníme</p>{% endif %}
         {% if o.email %}<a href="mailto:{{ o.email }}">{{ o.email }}</a>{% endif %}
         {% if o.telefon %}<a href="tel:{{ o.telefon|replace(' ', '') }}">{{ o.telefon }}</a>{% endif %}
