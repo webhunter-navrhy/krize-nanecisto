@@ -34,6 +34,10 @@ git remote get-url origin >/dev/null 2>&1 && git remote set-url origin "$REMOTE"
 git add -A
 git -c user.name="WebHunter" -c user.email="info@webhunter.cz" commit -q -m "Aktualizace webu $(date +%F\ %H:%M)" || echo "(nic nového k commitu)"
 git push -q "$PUSH_URL" HEAD:main
+if [ -f .github/workflows/deploy.yml ]; then  # 7. 12. 2026: web má administraci → staví ho GitHub Action, gh-pages se nepoužívá
+  gh workflow run "Sestavit a nasadit web" -R "$REPO" --ref main >/dev/null 2>&1 || true
+  echo "HOTOVO: nasazuje GitHub Action (~1–2 min) -> $URL"; exit 0
+fi
 
 echo "== gh-pages (dist/)"
 TMP="$(mktemp -d)"; cp -R dist/. "$TMP/"; touch "$TMP/.nojekyll"

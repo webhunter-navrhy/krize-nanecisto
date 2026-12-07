@@ -208,6 +208,17 @@ def main():
         with open(vystup, "w", encoding="utf-8") as fh:
             fh.write(kod)
 
+    # administrace (webhunter-admin): kopie admin/ s cache bustingem, version.json pro hlášení „web je aktuální“
+    adm = os.path.join(ROOT, "admin")
+    if os.path.isdir(adm):
+        shutil.copytree(adm, os.path.join(DIST, "admin"))
+        ai = os.path.join(DIST, "admin", "index.html")
+        t = open(ai, encoding="utf-8").read()
+        for k, f in (("__V_ACSS__", "admin/admin.css"), ("__V_AJS__", "admin/admin.js")):
+            t = t.replace(k, hash_souboru(os.path.join(DIST, f)))
+        open(ai, "w", encoding="utf-8").write(t)
+    json.dump({"sha": os.environ.get("GITHUB_SHA", "local")}, open(os.path.join(DIST, "version.json"), "w"))
+
     # robots, sitemap, CNAME
     navrh = bool(site.get("navrh"))
     with open(os.path.join(DIST, "robots.txt"), "w") as fh:
