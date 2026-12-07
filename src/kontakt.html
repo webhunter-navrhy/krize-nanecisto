@@ -8,7 +8,7 @@
   <div class="obal">
     <p class="stitek">Kontakt</p>
     <h1 class="display display-mensi">Napište nám</h1>
-    <a class="velky-mail" href="mailto:{{ site.kontakt.email }}">{{ site.kontakt.email }}</a>
+    <p class="kontakt-rychle"><a class="velky-mail" href="mailto:{{ site.kontakt.email }}">{{ site.kontakt.email }}</a>{% if site.kontakt.telefon %}<a class="velky-mail" href="tel:{{ site.kontakt.telefon|replace(' ', '') }}">{{ site.kontakt.telefon }}</a>{% endif %}</p>
     <ul class="kontakt-osoby" aria-label="Kontaktní osoby">
       {% for o in site.kontakt.osoby %}
       <li>

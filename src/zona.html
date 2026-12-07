@@ -5,12 +5,14 @@
 {% set popis = "Edukační a zážitková zóna na ASD FESTu 3.–5. 11. 2027 v PVA EXPO PRAHA. Osm stanovišť, exkurze pro II. stupeň ZŠ, SŠ i VŠ, sloty pro jednotlivce." %}
 {% set cesta = "zona/" %}
 {% block obsah %}
-<section class="stranka-hlava">
+<section class="stranka-hlava zona-ton">
   <div class="obal hlava-mriz">
     <div>
+      <p class="znacka-zona">Jen na {{ site.akce.nazev }}u</p>
       <p class="stitek">{{ site.akce.nazev }} · {{ site.akce.termin }} · {{ site.akce.misto }}</p>
       <h1 class="display display-mensi">Zóna Krize nanečisto</h1>
       <p class="perex">{{ data.zona.perex|t }}</p>
+      {% if data.zona.zdarma %}<p class="zdarma-pruh">{{ data.zona.zdarma|t }}</p>{% endif %}
       <div class="akce"><a class="tlacitko" href="#prihlaska">Přihlásit školu na exkurzi</a></div>
     </div>
     {{ hledacek('mhd-noc.jpg', 'Večerní tramvaj v městské hromadné dopravě', sizes='(min-width: 900px) 40vw, 92vw', eager=True) }}
@@ -51,7 +53,10 @@
       </div>
       {% endfor %}
     </div>
-    <p class="poznamka">Kapacitu a časy slotů doplníme.</p>
+    <div class="rezervace-vyzva">
+      <p>{{ data.zona.rezervace|t }}</p>
+      <a class="tlacitko" href="#prihlaska">Rezervovat exkurzi</a>
+    </div>
   </div>
 </section>
 

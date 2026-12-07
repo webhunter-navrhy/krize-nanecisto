@@ -57,6 +57,7 @@
       <div>
         <h2 class="stitek">Napište nám</h2>
         <p><a href="mailto:{{ site.kontakt.email }}">{{ site.kontakt.email }}</a></p>
+        {% if site.kontakt.telefon %}<p><a href="tel:{{ site.kontakt.telefon|replace(' ', '') }}">{{ site.kontakt.telefon }}</a></p>{% endif %}
         <p class="tlumene">{{ site.akce.nazev }} · {{ site.akce.termin }} · {{ site.akce.misto }}</p>
       </div>
       <div>

@@ -19,8 +19,8 @@
     {{ hledacek('hero-blackout.jpg', 'Žena s čelovkou nalévá vodu z kanystru v kuchyni při výpadku proudu', sizes='(min-width: 900px) 42vw, 92vw', eager=True, cls='uvod-foto') }}
   </div>
   <div class="obal">
-    <a class="pas" href="{{ url('zona') }}">
-      <span class="pas-nazev">Zóna Krize nanečisto na {{ site.akce.nazev }}u</span>
+    <a class="pas zona-ton" href="{{ url('zona') }}">
+      <span class="pas-nazev">Zóna Krize nanečisto na {{ site.akce.nazev }}u<small class="pas-zdarma">Vstup zdarma</small></span>
       <span class="pas-termin">{{ site.akce.termin }}</span>
       <span class="pas-misto">{{ site.akce.misto }}</span>
       <span class="pas-odkaz">Co v zóně zažijete {{ ikona('sipka') }}</span>
@@ -73,19 +73,21 @@
     </div>
 
     <div class="proc-postoj">
-      <p class="citat">{{ 'Naším cílem není udělat z vás zabijáky, vojáky a tvrďáky, kteří se sprchují ledovou vodou a neznají strach.'|t }}</p>
-      <p>{{ 'Chceme vám ukázat možnosti řešení krizových situací, naučit vás pracovat s informacemi, vyhodnotit rizika a správně se rozhodnout. Ve skupině, v rodině i sami za sebe.'|t }}</p>
+      <p class="citat">{{ 'Chceme vám ukázat možnosti řešení krizových situací, naučit vás pracovat s informacemi, vyhodnotit rizika a správně se rozhodnout. Ve skupině, v rodině i sami za sebe.'|t }}</p>
+      <p>{{ 'Naším cílem není udělat z vás zabijáky, vojáky a tvrďáky, kteří se sprchují ledovou vodou a neznají strach.'|t }}</p>
     </div>
   </div>
 </section>
 
-<section class="zona-upoutavka" aria-labelledby="zona-h">
+<section class="zona-upoutavka zona-ton" aria-labelledby="zona-h">
   <div class="obal zona-mriz">
     <div>
+      <p class="znacka-zona">Jen na {{ site.akce.nazev }}u</p>
       <p class="stitek">{{ site.akce.nazev }} · {{ site.akce.termin }} · {{ site.akce.misto }}</p>
       <h2 id="zona-h" class="nadpis">Osm stanovišť, jedna zóna</h2>
       <p class="perex">{{ data.zona.perex|t }}</p>
       <p>{{ data.zona.vek|t }}</p>
+      {% if data.zona.zdarma %}<p class="zdarma-pruh">{{ data.zona.zdarma|t }}</p>{% endif %}
       <div class="akce">
         <a class="tlacitko" href="{{ url('zona') }}">Zóna na {{ site.akce.nazev }}u</a>
       </div>
@@ -159,7 +161,7 @@
     <div>
       <h2 id="kont-h" class="nadpis">Domluvíme exkurzi nebo školení</h2>
       <p class="perex">{{ 'Napište, kolik vás je, kdo jste a co vás zajímá. Ozveme se s návrhem programu.'|t }}</p>
-      <a class="velky-mail" href="mailto:{{ site.kontakt.email }}">{{ site.kontakt.email }}</a>
+      <p class="kontakt-rychle"><a class="velky-mail" href="mailto:{{ site.kontakt.email }}">{{ site.kontakt.email }}</a>{% if site.kontakt.telefon %}<a class="velky-mail" href="tel:{{ site.kontakt.telefon|replace(' ', '') }}">{{ site.kontakt.telefon }}</a>{% endif %}</p>
       <div class="akce"><a class="tlacitko" href="{{ url('kontakt') }}">Napsat zprávu</a></div>
     </div>
     <div class="kontakt-rys" aria-hidden="true">{% include "_rys.svg" %}</div>

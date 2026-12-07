@@ -311,7 +311,7 @@ main > section { padding-block: var(--sekce); overflow-x: clip; }
 /* ---------- kontakt výzva ---------- */
 .kontakt-vyzva { border-top: 1px solid var(--linka); }
 .kontakt-mriz { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, .6fr); gap: 2rem; align-items: center; }
-.velky-mail { display: inline-block; font-size: clamp(1.15rem, .6rem + 2.6vw, 2.9rem); font-weight: 700; letter-spacing: -.01em; text-decoration: underline; text-decoration-color: var(--cervena); text-decoration-thickness: 3px; text-underline-offset: .22em; overflow-wrap: anywhere; margin: .5rem 0 .4rem; }
+.velky-mail { display: inline-block; font-size: clamp(1.05rem, .85rem + .8vw, 1.45rem); font-weight: 600; letter-spacing: 0; text-decoration: underline; text-decoration-color: var(--cervena); text-decoration-thickness: 2px; text-underline-offset: .22em; overflow-wrap: anywhere; margin: .5rem 0 .4rem; }
 .velky-mail:hover { color: var(--cervena); }
 .kontakt-rys { color: var(--cervena); justify-self: end; width: min(100%, 300px); padding: 28px; position: relative; }
 .kontakt-rys::before { content: ""; position: absolute; inset: 0; --rc: var(--cervena); --rd: 40px; --rs: 3px;
@@ -538,3 +538,18 @@ main > section { padding-block: var(--sekce); overflow-x: clip; }
 .kontakt-osoby a:hover { color: var(--cervena); }
 .osoba-doplnime { color: var(--tlumeny); font-style: italic; font-weight: 400; }
 @media (max-width: 640px) { .kontakt-osoby { grid-template-columns: 1fr; } }
+
+/* Informace jen o zóně na ASD FESTu – červený tón (7. 12. 2026) */
+.zona-ton { background: linear-gradient(180deg, #2A0605 0%, #160404 55%, #0B0B0B 100%); border-top: 3px solid var(--cervena); }
+.zona-upoutavka.zona-ton { border-bottom: 1px solid var(--linka); }
+.pas.zona-ton { background: linear-gradient(90deg, rgba(225,6,0,.22), rgba(225,6,0,.05) 70%, transparent); border-top: 1px solid var(--cervena); border-bottom: 1px solid rgba(225,6,0,.4); padding-inline: 0 .5rem; }
+.pas.zona-ton:hover { background: linear-gradient(90deg, rgba(225,6,0,.3), rgba(225,6,0,.08) 70%, transparent); }
+.pas-zdarma { display: block; margin-top: .35rem; font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--cervena); }
+.znacka-zona { display: inline-block; background: var(--cervena); color: #fff; font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; padding: .5em .85em; margin-bottom: 1rem; line-height: 1.2; }
+.zdarma-pruh { position: relative; margin: 1.6rem 0 0; padding: .95rem 1.2rem .95rem 2.9rem; max-width: 34rem; border: 1px solid rgba(225,6,0,.6); background: rgba(225,6,0,.12); color: var(--svetla) !important; font-weight: 600; line-height: 1.5; }
+.zdarma-pruh::before { content: ""; position: absolute; left: 1.1rem; top: 1.2rem; width: .8rem; height: .45rem; border-left: 2.5px solid var(--cervena); border-bottom: 2.5px solid var(--cervena); transform: rotate(-45deg); }
+.kontakt-rychle { display: flex; flex-wrap: wrap; gap: .2rem 2rem; margin: .5rem 0 .4rem; }
+.kontakt-rychle .velky-mail { margin: 0; }
+.rezervace-vyzva { margin-top: 2.5rem; display: flex; flex-wrap: wrap; gap: 1.2rem 2rem; align-items: center; justify-content: space-between; padding: 1.4rem 1.6rem; background: #fff; border-left: 4px solid var(--cervena); }
+.rezervace-vyzva p { font-weight: 700; font-size: clamp(1.05rem, .95rem + .4vw, 1.3rem); line-height: 1.4; max-width: 38rem; margin: 0; color: var(--cerna); }
+@media (max-width: 760px) { .pas.zona-ton { padding-inline: 1rem; } }

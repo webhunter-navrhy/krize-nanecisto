@@ -165,7 +165,7 @@ function vKurzy() {
 function vZona() {
   const Z = S.D.zona;
   return h('div', {},
-    card('Zóna na akci', 'Stránka Zóna a blok o zóně na úvodní stránce.', fld(Z, 'perex', 'Úvodní text', { multi: true }), fld(Z, 'vek', 'Pro koho / věk', { multi: true })),
+    card('Zóna na akci', 'Stránka Zóna a blok o zóně na úvodní stránce.', fld(Z, 'perex', 'Úvodní text', { multi: true }), fld(Z, 'vek', 'Pro koho / věk', { multi: true }), fld(Z, 'zdarma', 'Vstup zdarma (zvýrazněný rámeček)', { multi: true }), fld(Z, 'rezervace', 'Výzva k rezervaci (pod „Jak se dostat dovnitř“)', { multi: true })),
     card('Stanoviště', 'Ikonu u stanoviště upravíme my, tady se mění název a text.',
       seznam(Z.stanoviste, { titulek: (s) => s.nazev || 'Nové stanoviště', pridat: 'Přidat stanoviště', min: 1,
         novy: () => ({ ikona: Z.stanoviste[0]?.ikona || 'oko', nazev: '', text: '' }),
