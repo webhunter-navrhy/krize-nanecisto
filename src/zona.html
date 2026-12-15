@@ -1,5 +1,5 @@
 {% extends "_base.html" %}
-{% from "_makra.html" import hledacek %}
+{% from "_makra.html" import hledacek, akce_nazev %}
 {% from "_ikony.html" import ikona %}
 {% set titulek = "Zóna Krize nanečisto na ASD FESTu – exkurze pro školy | Krize nanečisto" %}
 {% set popis = "Edukační a zážitková zóna na ASD FESTu 3.–5. 11. 2027 v PVA EXPO PRAHA. Osm stanovišť, exkurze pro II. stupeň ZŠ, SŠ i VŠ, sloty pro jednotlivce." %}
@@ -9,11 +9,11 @@
   <div class="obal hlava-mriz">
     <div>
       <p class="znacka-zona">Jen na {{ site.akce.nazev }}u</p>
-      <p class="stitek">{{ site.akce.nazev }} · {{ site.akce.termin }} · {{ site.akce.misto }}</p>
+      <p class="stitek">{{ akce_nazev(site.akce) }} · {{ site.akce.termin }} · {{ site.akce.misto }}</p>
       <h1 class="display display-mensi">Zóna Krize nanečisto</h1>
       <p class="perex">{{ data.zona.perex|t }}</p>
       {% if data.zona.zdarma %}<p class="zdarma-pruh">{{ data.zona.zdarma|t }}</p>{% endif %}
-      <div class="akce"><a class="tlacitko" href="#prihlaska">Přihlásit školu na exkurzi</a></div>
+      <div class="akce"><a class="tlacitko" href="#prihlaska">Přihlásit školu na exkurzi</a>{% if site.akce.web %}<a class="odkaz-sipka" href="{{ site.akce.web }}" target="_blank" rel="noopener">Web {{ site.akce.nazev }}u {{ ikona('ven') }}</a>{% endif %}</div>
     </div>
     {{ hledacek('mhd-noc.jpg', 'Večerní tramvaj v městské hromadné dopravě', sizes='(min-width: 900px) 40vw, 92vw', eager=True) }}
   </div>
@@ -24,7 +24,13 @@
     <div class="trasa-hlava">
       <h2 id="trasa-h" class="nadpis">Cesta zónou</h2>
       <p class="perex">{{ 'Zónou se prochází po stanovištích. Na každém jeden úkol, jeden lektor a čas si všechno vyzkoušet.'|t }}</p>
-      <p class="poznamka">{{ 'Popisky stanovišť jsou návrh textu ke kontrole.'|t }}</p>
+      {% if data.zona.asd_co %}
+      <aside class="asd-co" aria-labelledby="asd-co-h">
+        <h3 id="asd-co-h">Co je {{ site.akce.nazev }}?</h3>
+        <p>{{ data.zona.asd_co|t }}</p>
+        {% if site.akce.web %}<a class="odkaz-sipka" href="{{ site.akce.web }}" target="_blank" rel="noopener">Web {{ site.akce.nazev }}u {{ ikona('ven') }}</a>{% endif %}
+      </aside>
+      {% endif %}
     </div>
     <ol class="trasa">
       {% for s in data.zona.stanoviste %}

@@ -53,7 +53,8 @@
   "akce": {
     "nazev": "ASD FEST",
     "termin": "3.–5. 11. 2027",
-    "misto": "PVA EXPO PRAHA"
+    "misto": "PVA EXPO PRAHA",
+    "web": "https://asdfest.cz"
   },
   "nav": [
     {

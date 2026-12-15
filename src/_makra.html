@@ -5,3 +5,7 @@
   {% if popisek %}<figcaption>{{ popisek }}</figcaption>{% endif %}
 </figure>
 {%- endmacro %}
+
+{% macro akce_nazev(akce) -%}
+{% if akce.web %}<a class="akce-odkaz" href="{{ akce.web }}" target="_blank" rel="noopener">{{ akce.nazev }}</a>{% else %}{{ akce.nazev }}{% endif %}
+{%- endmacro %}

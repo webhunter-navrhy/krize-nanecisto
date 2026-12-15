@@ -140,7 +140,7 @@ function vUvod() {
   const s = S.D.site, a = s.akce;
   return h('div', {},
     card('Akce', 'Zobrazuje se na úvodní stránce, na stránce Zóna, v kontaktu i v patičce.',
-      fld(a, 'nazev', 'Název akce (např. ASD FEST)'), fld(a, 'termin', 'Termín (např. 3.–5. 11. 2027)'), fld(a, 'misto', 'Místo')),
+      fld(a, 'nazev', 'Název akce (např. ASD FEST)'), fld(a, 'termin', 'Termín (např. 3.–5. 11. 2027)'), fld(a, 'misto', 'Místo'), fld(a, 'web', 'Odkaz na web akce (např. https://asdfest.cz)')),
     card('Popis a hesla', 'Popis se ukazuje ve výsledcích Googlu a při sdílení odkazu. Hesla jsou v patičce webu.',
       fld(s, 'popis', 'Popis webu (1–2 věty)', { multi: true }), lines(s, 'claim', 'Hesla v patičce', 3)));
 }
@@ -165,7 +165,7 @@ function vKurzy() {
 function vZona() {
   const Z = S.D.zona;
   return h('div', {},
-    card('Zóna na akci', 'Stránka Zóna a blok o zóně na úvodní stránce.', fld(Z, 'perex', 'Úvodní text', { multi: true }), fld(Z, 'vek', 'Pro koho / věk', { multi: true }), fld(Z, 'zdarma', 'Vstup zdarma (zvýrazněný rámeček)', { multi: true }), fld(Z, 'rezervace', 'Výzva k rezervaci (pod „Jak se dostat dovnitř“)', { multi: true })),
+    card('Zóna na akci', 'Stránka Zóna a blok o zóně na úvodní stránce.', fld(Z, 'perex', 'Úvodní text', { multi: true }), fld(Z, 'vek', 'Pro koho / věk', { multi: true }), fld(Z, 'zdarma', 'Vstup zdarma (zvýrazněný rámeček)', { multi: true }), fld(Z, 'rezervace', 'Výzva k rezervaci (pod „Jak se dostat dovnitř“)', { multi: true }), fld(Z, 'asd_co', 'Co je ASD FEST? (rámeček pod „Cesta zónou“)', { multi: true })),
     card('Stanoviště', 'Ikonu u stanoviště upravíme my, tady se mění název a text.',
       seznam(Z.stanoviste, { titulek: (s) => s.nazev || 'Nové stanoviště', pridat: 'Přidat stanoviště', min: 1,
         novy: () => ({ ikona: Z.stanoviste[0]?.ikona || 'oko', nazev: '', text: '' }),

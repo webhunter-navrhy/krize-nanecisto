@@ -1,5 +1,5 @@
 {% extends "_base.html" %}
-{% from "_makra.html" import hledacek %}
+{% from "_makra.html" import hledacek, akce_nazev %}
 {% from "_ikony.html" import ikona %}
 {% set titulek = "Krize nanečisto – krizová připravenost pro lidi, školy, firmy a úřady" %}
 {% set cesta = "" %}
@@ -85,12 +85,13 @@
 <section class="zona-upoutavka zona-ton" aria-labelledby="zona-h">
   <div class="obal zona-mriz">
     <div>
-      <p class="stitek">{{ site.akce.nazev }} · {{ site.akce.termin }} · {{ site.akce.misto }}</p>
+      <p class="stitek">{{ akce_nazev(site.akce) }} · {{ site.akce.termin }} · {{ site.akce.misto }}</p>
       <h2 id="zona-h" class="nadpis">Osm stanovišť, jedna zóna</h2>
       <p class="perex">{{ data.zona.perex|t }}</p>
       <p>{{ data.zona.vek|t }}</p>
       <div class="akce">
         <a class="tlacitko" href="{{ url('zona') }}">Zóna na {{ site.akce.nazev }}u</a>
+        {% if site.akce.web %}<a class="odkaz-sipka" href="{{ site.akce.web }}" target="_blank" rel="noopener">Web {{ site.akce.nazev }}u {{ ikona('ven') }}</a>{% endif %}
       </div>
     </div>
     <div>
