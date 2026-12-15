@@ -2,8 +2,8 @@
   "slug": "krize-nanecisto",
   "nazev": "Krize nanečisto",
   "pravni_nazev": "Krize nanečisto z.s.",
-  "url": "https://webhunter-navrhy.github.io/krize-nanecisto/",
-  "base": "/krize-nanecisto/",
+  "url": "https://krize-nanecisto.cz/",
+  "base": "/",
   "lang": "cs",
   "popis": "Krizová připravenost bez strašení: zážitková zóna na ASD FESTu, exkurze pro školy a školení pro firmy a úřady. Blackout, první pomoc, MHD, deeskalace.",
   "claim": [
@@ -11,15 +11,15 @@
     "Znalost",
     "Odolnost"
   ],
-  "navrh": true,
-  "domena": "krizenanecisto.cz",
+  "navrh": false,
+  "domena": "krize-nanecisto.cz",
   "og_image": "hero-blackout.jpg",
   "logo": "img/logo-bile.svg",
   "theme_color": "#0B0B0B",
   "typ": "Organization",
   "ico": "",
   "kontakt": {
-    "email": "podpora@krizenanecisto.cz",
+    "email": "podpora@krize-nanecisto.cz",
     "telefon": "",
     "adresa": {
       "ulice": "",
@@ -31,13 +31,13 @@
       {
         "jmeno": "Valérie Čížková",
         "role": "Founder & Director",
-        "email": "valerie.cizkova@krizenanecisto.cz",
+        "email": "valerie.cizkova@krize-nanecisto.cz",
         "telefon": "773 515 703"
       },
       {
         "jmeno": "Kateřina Hájková",
         "role": "Partnerships & Safety Experience Manager",
-        "email": "katerina.hajkova@krizenanecisto.cz",
+        "email": "katerina.hajkova@krize-nanecisto.cz",
         "telefon": "720 965 644"
       }
     ]
@@ -46,8 +46,8 @@
   "sameas": [],
   "cenove_rozpeti": "",
   "formular": {
-    "endpoint": "",
-    "demo": true,
+    "endpoint": "https://webhunter-admin.webhunter.workers.dev/api/krize-nanecisto/form",
+    "demo": false,
     "predmet": "Zpráva z webu Krize nanečisto"
   },
   "akce": {
