@@ -29,7 +29,7 @@
       <h2 id="kform-h" class="nadpis">Zpráva</h2>
       <p class="perex">{{ 'Ozveme se e-mailem. Pokud jde o exkurzi školy, napište rovnou počet žáků a preferovaný den festivalu.'|t }}</p>
       <dl class="kontakt-udaje">
-        <div><dt>Spolek</dt><dd>{{ site.pravni_nazev }}</dd></div>
+        <div><dt>Spolek</dt><dd>{{ site.pravni_nazev }}{% if site.ico %}<br>IČO {{ site.ico }}{% endif %}</dd></div>
         <div><dt>Akce</dt><dd>{{ site.akce.nazev }}, {{ site.akce.termin }}<br>{{ site.akce.misto }}</dd></div>
         <div><dt>Rychlé cesty</dt><dd><a href="{{ url('zona') }}#prihlaska">Přihláška na exkurzi</a><br><a href="{{ url('kurzy') }}#poptavka">Poptávka školení</a></dd></div>
       </dl>
