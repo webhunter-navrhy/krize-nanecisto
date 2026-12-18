@@ -61,10 +61,11 @@
         {% if site.kontakt.telefon %}<p><a href="tel:{{ site.kontakt.telefon|replace(' ', '') }}">{{ site.kontakt.telefon }}</a></p>{% endif %}
         <p class="tlumene">{{ akce_nazev(site.akce) }} · {{ site.akce.termin }} · {{ site.akce.misto }}</p>
       </div>
+      {% set sp = site.spolupracujeme %}{% if sp and (sp.partneri or sp.dovetek) %}
       <div>
-        <h2 class="stitek">Spolupracujeme</h2>
-        <p><a href="https://vranaresponse.cz" rel="noopener">Vrána Response</a><br>Corty<br>{{ 'a další profesionálové a experti na bezpečnost'|t }}</p>
-      </div>
+        <h2 class="stitek">{{ sp.nadpis or 'Spolupracujeme' }}</h2>
+        <p>{% for x in sp.partneri if x.nazev %}{% if x.web %}<a href="{{ x.web }}" rel="noopener">{{ x.nazev }}</a>{% else %}{{ x.nazev }}{% endif %}<br>{% endfor %}{% if sp.dovetek %}{{ sp.dovetek|t }}{% endif %}</p>
+      </div>{% endif %}
     </div>
     <div class="paticka-spodek">
       <p>{{ site.pravni_nazev }}{% if site.ico %} · IČO {{ site.ico }}{% endif %}</p>

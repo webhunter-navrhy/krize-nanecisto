@@ -1,4 +1,4 @@
-/* Administrace Krize nanečisto: úvod a akce, byt, kurzy, zóna, zavazadla, edukace, kontakt, heslo.
+/* Administrace Krize nanečisto: úvod a akce, byt, kurzy, zóna, zavazadla, edukace, kontakt (+ partneři v patičce), heslo.
    Data jsou v repozitáři (_data/*.json). Uložení = jeden commit přes webhunter-admin,
    GitHub Action pak web přegeneruje (~1 minuta). */
 'use strict';
@@ -215,7 +215,18 @@ function vKontakt() {
       fld(k, 'email', 'E-mail'), fld(k, 'telefon', 'Telefon'), fld(a, 'ulice', 'Ulice a číslo'), fld(a, 'psc', 'PSČ'), fld(a, 'mesto', 'Město')),
     card('Kontaktní osoby', 'Osoby na stránce Kontakt. Bez jména se ukáže „Jméno doplníme“.',
       seznam(k.osoby, { titulek: (o, i) => o.jmeno || `Osoba ${i + 1}`, pridat: 'Přidat osobu', novy: () => ({ jmeno: '', role: '', email: '', telefon: '' }),
-        pole: (o) => [fld(o, 'jmeno', 'Jméno'), fld(o, 'role', 'Role (např. lektorka)'), fld(o, 'email', 'E-mail'), fld(o, 'telefon', 'Telefon')] })));
+        pole: (o) => [fld(o, 'jmeno', 'Jméno'), fld(o, 'role', 'Role (např. lektorka)'), fld(o, 'email', 'E-mail'), fld(o, 'telefon', 'Telefon')] })),
+    vSpolupracujeme());
+}
+function vSpolupracujeme() {
+  const s = S.D.site;
+  if (!s.spolupracujeme) s.spolupracujeme = { nadpis: 'Spolupracujeme', partneri: [], dovetek: '' };
+  const P = s.spolupracujeme; if (!Array.isArray(P.partneri)) P.partneri = [];
+  return card('Patička – Spolupracujeme', 'Sloupec „Spolupracujeme“ dole v patičce na všech stránkách. Partner s vyplněným webem bude na webu jako odkaz. Když smažete všechny partnery i větu pod nimi, sloupec se nezobrazí.',
+    fld(P, 'nadpis', 'Nadpis sloupce'),
+    seznam(P.partneri, { titulek: (x) => x.nazev || 'Nový partner', pridat: 'Přidat partnera', novy: () => ({ nazev: '', web: '' }),
+      pole: (x) => [fld(x, 'nazev', 'Název partnera'), fld(x, 'web', 'Odkaz na web (nepovinné, např. https://vranaresponse.cz)')] }),
+    fld(P, 'dovetek', 'Věta pod partnery (nepovinné)'));
 }
 const TABS = [['Úvod a akce', vUvod], ['Byt', vByt], ['Kurzy', vKurzy], ['Zóna', vZona], ['Zavazadla', vZavazadla], ['Edukace', vEdukace], ['Kontakt', vKontakt], ['Heslo', () => vHeslo()]];
 let curTab = 0;
