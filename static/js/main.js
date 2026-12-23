@@ -12,10 +12,35 @@
         return;
       }
       e.preventDefault();
+      // server (webhunter-admin) bere jen JSON { type, fields: { popisek: hodnota }, page }, ne FormData
+      var POPISKY = {
+        _subject: 'Formulář', skola: 'Škola', trida: 'Třída / ročník', skupina: 'Pro koho', organizace: 'Organizace',
+        pocet: 'Počet osob', pobocky: 'Počet poboček', den: 'Preferovaný den', temata: 'Témata', zavazadla: 'Zavazadla',
+        jmeno: 'Jméno', email: 'E-mail', telefon: 'Telefon', kdo: 'Kdo píše', zprava: 'Zpráva'
+      };
+      var data = new FormData(f), fields = {};
+      Object.keys(POPISKY).forEach(function (n) {
+        var v = data.getAll(n).map(function (x) { return String(x).trim(); }).filter(Boolean).join(', ');
+        if (v) fields[POPISKY[n]] = v;
+      });
+      if (!data.has('jmeno')) fields['Jméno'] = 'Zájemce o novinky';   // odběr novinek má jen e-mail, server jméno vyžaduje
+      var typ = data.has('kdo') || !data.has('jmeno') ? 'kontakt' : 'dopyt';
+      var tl = f.querySelector('button[type="submit"]');
+      var chyba = 'Odeslání se nepodařilo. Napište nám prosím e-mailem.';
       stav.textContent = 'Odesílám…';
-      fetch(endpoint, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); f.reset(); stav.textContent = 'Děkujeme, zpráva byla odeslána.'; })
-        .catch(function () { stav.textContent = 'Odeslání se nepodařilo. Napište nám prosím e-mailem.'; });
+      tl.disabled = true;
+      fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ type: typ, fields: fields, page: location.href.split('#')[0], lang: 'cs' })
+      })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (o) { return { ok: r.ok && o.ok, status: r.status, error: o.error }; }); })
+        .then(function (r) {
+          if (r.ok) { f.reset(); stav.textContent = 'Děkujeme, zpráva byla odeslána.'; }
+          else stav.textContent = (r.status === 400 || r.status === 429) && r.error ? r.error : chyba;
+        })
+        .catch(function () { stav.textContent = chyba; })
+        .then(function () { tl.disabled = false; });
     });
   });
 })();
