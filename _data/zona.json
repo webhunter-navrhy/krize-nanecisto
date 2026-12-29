@@ -33,13 +33,13 @@
     },
     {
       "ikona": "kriz",
-      "nazev": "První pomoc a masivní krvácení",
-      "text": "Škrtidlo, tlakový obvaz a první minuty, než dorazí záchranka."
+      "nazev": "První pomoc (zranění, vliv omamných látek) a masivní krvácení",
+      "text": "Jak poznat, že je něco špatně, a co dělat. Jak používat škrtidlo a tlakový obvaz. Pravidla prvních minut, než dorazí záchranka."
     },
     {
       "ikona": "lahvicka",
-      "nazev": "Omamné a psychotropní látky",
-      "text": "Jak poznat, že je něco špatně, a co dělat, když jde o kamaráda."
+      "nazev": "AI a bezpečnost na internetu",
+      "text": "Ověřování informací, deepfake, ochrana osobních informací, bezpečnost na internetu."
     }
   ],
   "vek": "Program je přizpůsoben rozdílnému věku skupin. Jiné úkoly mají studenti druhého stupně a jiné dospělí návštěvníci. Vstup do zóny je vždy v časových intervalech a kapacity jsou omezeny. Pro školy doporučujeme zarezervovat si exkurzi.",
