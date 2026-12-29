@@ -73,5 +73,26 @@
         "sebeobrana"
       ]
     }
-  ]
+  ],
+  "partneri": {
+    "nadpis": "Lektoři a partneři",
+    "text": "Lektoři mají zkušenosti ze státních bezpečnostních složek. Školíme ve spolupráci s experty na bezpečnost, přežití a deeskalaci.",
+    "polozky": [
+      {
+        "nazev": "Vrána Response",
+        "popis": "bezpečnost a krizová připravenost",
+        "web": "https://vranaresponse.cz"
+      },
+      {
+        "nazev": "Corty",
+        "popis": "odkaz doplníme",
+        "web": ""
+      },
+      {
+        "nazev": "Další profesionálové",
+        "popis": "představíme s jejich souhlasem",
+        "web": ""
+      }
+    ]
+  }
 }

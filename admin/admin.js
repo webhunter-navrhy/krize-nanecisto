@@ -60,6 +60,7 @@ function kontrola() {
   const D = S.D;
   for (const p of D.produkty.polozky) if (!p.nazev.trim()) return 'Zavazadla: každý produkt musí mít název.';
   for (const s of D.kurzy.skupiny) if (!s.nazev.trim()) return 'Kurzy: každá skupina musí mít název.';
+  for (const x of D.kurzy.partneri?.polozky || []) if (!x.nazev.trim()) return 'Kurzy: každý partner musí mít název (nebo ho smažte).';
   for (const s of D.zona.stanoviste) if (!s.nazev.trim()) return 'Zóna: každé stanoviště musí mít název.';
   for (const e of D.edukace.polozky) if (!e.nazev.trim()) return 'Edukace: každý materiál musí mít název (nebo ho smažte).';
   if (!D.edukace.temata.length) return 'Edukace: zadejte aspoň jedno téma.';
@@ -160,7 +161,17 @@ function vKurzy() {
         pole: (s) => [fld(s, 'nazev', 'Název'), fld(s, 'kratce', 'Pro koho přesně (krátce)'), fld(s, 'text', 'Popis', { multi: true }), lines(s, 'temata', 'Témata', 6)] })),
     card('Forma kurzů', 'Jak kurzy probíhají (místo, délka, počet lidí…). Na úvodní stránce i na stránce Kurzy.',
       seznam(K.forma, { titulek: (f) => f.nazev || 'Nová položka', pridat: 'Přidat položku', min: 1, novy: () => ({ nazev: '', text: '' }),
-        pole: (f) => [fld(f, 'nazev', 'Nadpis'), fld(f, 'text', 'Text', { multi: true })] })));
+        pole: (f) => [fld(f, 'nazev', 'Nadpis'), fld(f, 'text', 'Text', { multi: true })] })),
+    vPartneri());
+}
+function vPartneri() {
+  const K = S.D.kurzy;
+  if (!K.partneri) K.partneri = { nadpis: 'Lektoři a partneři', text: '', polozky: [] };
+  const P = K.partneri; if (!Array.isArray(P.polozky)) P.polozky = [];
+  return card('Lektoři a partneři', 'Seznam na stránce Kurzy. Partner s vyplněným webem bude na webu jako odkaz se šipkou.',
+    fld(P, 'nadpis', 'Nadpis'), fld(P, 'text', 'Úvodní text', { multi: true }),
+    seznam(P.polozky, { titulek: (x) => x.nazev || 'Nový partner', pridat: 'Přidat partnera', novy: () => ({ nazev: '', popis: '', web: '' }),
+      pole: (x) => [fld(x, 'nazev', 'Název partnera'), fld(x, 'popis', 'Popis (např. bezpečnost a krizová připravenost)'), fld(x, 'web', 'Odkaz na web (nepovinné, např. https://vranaresponse.cz)')] }));
 }
 function vZona() {
   const Z = S.D.zona;

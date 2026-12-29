@@ -62,19 +62,22 @@
   </div>
 </section>
 
+{% set lp = data.kurzy.partneri %}{% if lp and (lp.polozky or lp.text) %}
 <section class="partneri" aria-labelledby="partneri-h">
   <div class="obal partneri-mriz">
-    <h2 id="partneri-h" class="nadpis">Lektoři a partneři</h2>
+    <h2 id="partneri-h" class="nadpis">{{ (lp.nadpis or 'Lektoři a partneři')|t }}</h2>
     <div>
-      <p class="perex">{{ 'Lektoři mají zkušenosti ze státních bezpečnostních složek. Školíme ve spolupráci s experty na bezpečnost, přežití a deeskalaci.'|t }}</p>
-      <ul class="partneri-seznam">
-        <li><a href="https://vranaresponse.cz" rel="noopener"><strong>Vrána Response</strong><span>bezpečnost a krizová připravenost</span>{{ ikona('sipka') }}</a></li>
-        <li><div><strong>Corty</strong><span>odkaz doplníme</span></div></li>
-        <li><div><strong>Další profesionálové</strong><span>{{ 'představíme s jejich souhlasem'|t }}</span></div></li>
-      </ul>
+      {% if lp.text %}<p class="perex">{{ lp.text|t }}</p>{% endif %}
+      {% if lp.polozky %}<ul class="partneri-seznam">
+        {% for x in lp.polozky %}{% if x.nazev %}
+        {% set w = (x.web or '')|trim %}{% if w and '://' not in w %}{% set w = 'https://' ~ w %}{% endif %}
+        <li>{% if w %}<a href="{{ w }}" target="_blank" rel="noopener"><strong>{{ x.nazev }}</strong><span>{{ (x.popis or '')|t }}</span>{{ ikona('sipka') }}</a>{% else %}<div><strong>{{ x.nazev }}</strong><span>{{ (x.popis or '')|t }}</span></div>{% endif %}</li>
+        {% endif %}{% endfor %}
+      </ul>{% endif %}
     </div>
   </div>
 </section>
+{% endif %}
 
 <section class="prihlaska" id="poptavka" aria-labelledby="popt-h">
   <div class="obal formular-mriz">
